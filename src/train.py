@@ -1,10 +1,13 @@
 """
-train.py  -  Crop yield prediction with ONE scikit-learn Pipeline
+train.py  -  Crop revenue prediction with ONE scikit-learn Pipeline
 
-What this script does (the numbers match the steps printed in the terminal):
+Data: data/crop_revenue.csv (collected from the USDA NASS API by fetch_data.py)
+Goal: predict revenue per acre (USD) of a crop in a US state, so I can compare crops.
+
+What this script does (the steps are printed in the terminal):
   1. Load the data and remove duplicate rows
   2. Split into train / test FIRST (random_state + stratify) and never touch test again
-  3. Baseline: a model that always predicts the mean yield
+  3. Baseline: a model that always predicts the mean revenue
   4. Build ONE Pipeline = ColumnTransformer (preprocessing) + model
   5. Cross-validated hyperparameter search (GridSearchCV) on the TRAIN set only
   6. Score the best Pipeline on the held-out TEST set - exactly once
@@ -40,8 +43,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # Settings (one place, so I can explain every number in the viva)
 # ----------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "data" / "yield_df.csv"
-MODEL_PATH = ROOT / "models" / "crop_yield_pipeline.joblib"
+DATA_PATH = ROOT / "data" / "crop_revenue.csv"
+MODEL_PATH = ROOT / "models" / "crop_revenue_pipeline.joblib"
 REPORTS_DIR = ROOT / "reports"
 
 SEED = 42          # same seed for the split, the CV folds and the random forest
@@ -49,9 +52,9 @@ TEST_SIZE = 0.20   # 20% of rows are locked away as the test set
 N_FOLDS = 5        # 5-fold cross-validation
 SCORING = "neg_root_mean_squared_error"  # sklearn maximises scores, so RMSE is negated
 
-TARGET = "hg/ha_yield"  # hectograms per hectare (10,000 hg/ha = 1 tonne/ha)
-NUMERIC = ["Year", "average_rain_fall_mm_per_year", "pesticides_tonnes", "avg_temp"]
-CATEGORICAL = ["Area", "Item"]  # Area = country, Item = crop
+TARGET = "revenue_usd_per_acre"            # yield x price, in US dollars per acre
+NUMERIC = ["year", "acres_harvested"]
+CATEGORICAL = ["state_alpha", "crop"]
 
 # Test-set usage counter. The viva question is "how many times did you touch it?"
 test_set_touches = 0
@@ -61,16 +64,20 @@ test_set_touches = 0
 # 1. Load + clean
 # ----------------------------------------------------------------------------
 def load_data():
-    raw = pd.read_csv(DATA_PATH, index_col=0)
+    raw = pd.read_csv(DATA_PATH)
     rows_raw = len(raw)
-    # The file contains exact duplicate rows. If one copy landed in train and the
-    # other in test, the model would be "tested" on rows it already saw (leakage),
-    # so duplicates are removed BEFORE the split.
-    df = raw.drop_duplicates().reset_index(drop=True)
+    # Duplicates would let the same row sit in train AND test (leakage), so remove them
+    # BEFORE the split. (fetch_data.py already avoids them, this is a safety net.)
+    df = raw.drop_duplicates(subset=["crop", "state_alpha", "year"]).reset_index(drop=True)
+    df = df.dropna(subset=NUMERIC + CATEGORICAL + [TARGET])
     info = {
         "rows_raw": int(rows_raw),
-        "duplicates_removed": int(rows_raw - len(df)),
+        "duplicates_or_missing_removed": int(rows_raw - len(df)),
         "rows_clean": int(len(df)),
+        "n_states": int(df["state_alpha"].nunique()),
+        "n_crops": int(df["crop"].nunique()),
+        "year_min": int(df["year"].min()),
+        "year_max": int(df["year"].max()),
     }
     return df, info
 
@@ -83,7 +90,7 @@ def make_split(df):
     y = df[TARGET]
     # stratify on the crop so that train and test have the same crop mix.
     # (A regression target is a number, so I stratify on the crop column instead.)
-    return train_test_split(X, y, test_size=TEST_SIZE, random_state=SEED, stratify=df["Item"])
+    return train_test_split(X, y, test_size=TEST_SIZE, random_state=SEED, stratify=df["crop"])
 
 
 # ----------------------------------------------------------------------------
@@ -96,14 +103,14 @@ def build_pipeline():
     ])
     categorical_steps = Pipeline([
         ("impute", SimpleImputer(strategy="most_frequent")),
-        # handle_unknown="ignore": a new country/crop at predict time does not crash
+        # handle_unknown="ignore": a new state/crop at predict time does not crash
         ("onehot", OneHotEncoder(handle_unknown="ignore")),
     ])
     preprocess = ColumnTransformer([
         ("num", numeric_steps, NUMERIC),
         ("cat", categorical_steps, CATEGORICAL),
     ])
-    # The model here is only a placeholder; GridSearchCV swaps it (see param_grid).
+    # The model here is only a placeholder; GridSearchCV swaps it (see PARAM_GRID).
     return Pipeline([("preprocess", preprocess), ("model", Ridge())])
 
 
@@ -120,7 +127,7 @@ PARAM_GRID = [
     },
     {   # many decision trees, averaged
         "model": [RandomForestRegressor(random_state=SEED)],
-        "model__n_estimators": [50, 100],
+        "model__n_estimators": [100, 300],
         "model__min_samples_leaf": [1, 3],
     },
 ]
@@ -172,7 +179,7 @@ def evaluate_on_test(best_pipeline, baseline_model, X_test, y_test):
 # helpers for reporting
 # ----------------------------------------------------------------------------
 def original_column(feature_name):
-    """'cat__Area_Pakistan' -> 'Area',  'num__Year' -> 'Year'"""
+    """'cat__crop_CORN' -> 'crop',  'num__year' -> 'year'"""
     name = feature_name.split("__", 1)[1]
     for col in NUMERIC + CATEGORICAL:
         if name == col or name.startswith(col + "_"):
@@ -195,16 +202,15 @@ def importance_by_column(best_pipeline):
 def save_plots(y_test, y_pred):
     figures = REPORTS_DIR / "figures"
     figures.mkdir(parents=True, exist_ok=True)
-    actual_t = y_test.to_numpy() / 10000   # hg/ha -> tonnes/ha
-    pred_t = y_pred / 10000
-    residuals = actual_t - pred_t          # residual = actual - predicted
+    actual = y_test.to_numpy()
+    residuals = actual - y_pred            # residual = actual - predicted
 
     plt.figure(figsize=(5.5, 5))
-    plt.scatter(actual_t, pred_t, s=6, alpha=0.4)
-    top = max(actual_t.max(), pred_t.max())
+    plt.scatter(actual, y_pred, s=8, alpha=0.4)
+    top = max(actual.max(), y_pred.max())
     plt.plot([0, top], [0, top], color="red", linewidth=1, label="perfect prediction")
-    plt.xlabel("Actual yield (tonnes/ha)")
-    plt.ylabel("Predicted yield (tonnes/ha)")
+    plt.xlabel("Actual revenue (USD per acre)")
+    plt.ylabel("Predicted revenue (USD per acre)")
     plt.title("Test set: actual vs predicted")
     plt.legend()
     plt.tight_layout()
@@ -212,13 +218,13 @@ def save_plots(y_test, y_pred):
     plt.close()
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
-    axes[0].scatter(pred_t, residuals, s=6, alpha=0.4)
+    axes[0].scatter(y_pred, residuals, s=8, alpha=0.4)
     axes[0].axhline(0, color="red", linewidth=1)
-    axes[0].set_xlabel("Predicted yield (tonnes/ha)")
-    axes[0].set_ylabel("Residual = actual - predicted (t/ha)")
+    axes[0].set_xlabel("Predicted revenue (USD per acre)")
+    axes[0].set_ylabel("Residual = actual - predicted (USD)")
     axes[0].set_title("Residuals vs predicted")
     axes[1].hist(residuals, bins=60)
-    axes[1].set_xlabel("Residual (t/ha)")
+    axes[1].set_xlabel("Residual (USD per acre)")
     axes[1].set_title("Residual distribution")
     plt.tight_layout()
     plt.savefig(figures / "residuals.png", dpi=130)
@@ -240,13 +246,14 @@ def main():
     # 1 ------------------------------------------------------------------
     print("STEP 1: load and clean the data")
     df, info = load_data()
-    print(f"  rows in file: {info['rows_raw']}, duplicates removed: {info['duplicates_removed']}, "
+    print(f"  rows in file: {info['rows_raw']}, removed: {info['duplicates_or_missing_removed']}, "
           f"rows kept: {info['rows_clean']}")
+    print(f"  {info['n_crops']} crops, {info['n_states']} states, years {info['year_min']}-{info['year_max']}")
     print(f"  target: {TARGET} (a number -> REGRESSION). mean={df[TARGET].mean():.0f}, "
           f"median={df[TARGET].median():.0f}, skew={df[TARGET].skew():.2f} (right-skewed)")
     print("  crop mix (share of rows):")
-    for crop, share in df["Item"].value_counts(normalize=True).items():
-        print(f"    {crop:<22s}{share:6.1%}")
+    for crop, share in df["crop"].value_counts(normalize=True).items():
+        print(f"    {crop:<12s}{share:6.1%}")
 
     # 2 ------------------------------------------------------------------
     print("\nSTEP 2: split first (test set is locked away)")
@@ -257,10 +264,10 @@ def main():
     cv = KFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
 
     # 3 ------------------------------------------------------------------
-    print("\nSTEP 3: baseline = always predict the mean yield")
+    print("\nSTEP 3: baseline = always predict the mean revenue")
     baseline = DummyRegressor(strategy="mean")
     base_cv_rmse = -cross_val_score(baseline, X_train, y_train, cv=cv, scoring=SCORING).mean()
-    print(f"  baseline CV RMSE (train data only): {base_cv_rmse:.0f} hg/ha")
+    print(f"  baseline CV RMSE (train data only): {base_cv_rmse:.0f} USD/acre")
     baseline.fit(X_train, y_train)
 
     # 4 + 5 --------------------------------------------------------------
@@ -275,7 +282,7 @@ def main():
     best_params = {k: (type(v).__name__ if k == "model" else v) for k, v in search.best_params_.items()}
     print(f"  combinations: {n_candidates} x folds: {N_FOLDS} = {total_fits} fits (+1 final refit)")
     print(f"  best params: {best_params}")
-    print(f"  best CV RMSE: {best_cv_rmse:.0f} hg/ha  (train-fold RMSE: {best_train_rmse:.0f})")
+    print(f"  best CV RMSE: {best_cv_rmse:.0f} USD/acre  (train-fold RMSE: {best_train_rmse:.0f})")
 
     # 6 ------------------------------------------------------------------
     print("\nSTEP 6: held-out test set (used exactly once)")
@@ -310,6 +317,7 @@ def main():
         "test_size": TEST_SIZE,
         "n_folds": N_FOLDS,
         "scoring": SCORING,
+        "target": TARGET,
         **info,
         "rows_train": int(len(X_train)),
         "rows_test": int(len(X_test)),
@@ -318,8 +326,7 @@ def main():
         "search": {"n_candidates": n_candidates, "total_fits": total_fits,
                    "best_params": best_params, "best_cv_rmse": float(best_cv_rmse),
                    "best_train_rmse": float(best_train_rmse)},
-        "test": {"rmse": m["rmse"], "mae": m["mae"], "r2": m["r2"],
-                 "rmse_tonnes_per_ha": m["rmse"] / 10000, "times_touched": test_set_touches},
+        "test": {"rmse": m["rmse"], "mae": m["mae"], "r2": m["r2"], "times_touched": test_set_touches},
         "cv_vs_test_rmse_gap": float(m["rmse"] - best_cv_rmse),
         "feature_importance_by_column": importance,
     }
@@ -330,11 +337,7 @@ def main():
     if importance:
         print("\n  what the forest relies on (importance summed per original column):")
         for col, value in importance.items():
-            print(f"    {col:<32s}{value:6.1%}")
-
-    # files the little web app needs (country list, last known climate, prices)
-    from export_webapp import export_webapp_assets
-    export_webapp_assets(df, metrics)
+            print(f"    {col:<18s}{value:6.1%}")
 
     print(f"\nDone in {time.time() - start:.0f} seconds.")
 
