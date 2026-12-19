@@ -16,3 +16,29 @@ __pycache__/
 
 # vercel
 .vercel/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Generated temporary files
+*.log
+.ipynb_checkpoints/
+
+# Local environments
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
