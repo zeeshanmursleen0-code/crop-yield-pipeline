@@ -23,7 +23,132 @@ ranks the crops by predicted yield and by estimated revenue per hectare.
 | Source | Public "Crop Yield Prediction Dataset" (copy from the GitHub repo `gnatnib/crop_yield_prediction`; also on Kaggle). Check the original page for the licence. |
 
 Why duplicates are removed **before** the split: an identical row in both train and test would let the
-model "see the answer", giving a score that is too good.
+model "see the answer", giving a score that is too good.# Crop Revenue Pipeline (scikit-learn)
+
+Predicts the **revenue per acre** (yield x price) a US state can expect from each crop, then ranks
+crops so a farmer can see which one is expected to earn the most.
+
+- **Data source:** USDA NASS Quick Stats API (free API key), 2000-2025, state level
+- **Task:** regression, target = `revenue_usd_per_acre`
+- **Model:** one scikit-learn `Pipeline` (preprocessing + model), tuned with cross-validated grid search
+- **Web app:** Flask, deployed on Vercel
+
+## 1. Problem and data
+
+| Item | Value |
+|---|---|
+| Crops | barley, corn, oats, peanuts, potatoes, rice, sorghum, soybeans, wheat (cotton was skipped: no usable matching price/area series) |
+| Rows | 5,716 (47 states, 2000-2025) |
+| Target | `revenue_usd_per_acre` = yield per acre x price received (unit-free, so crops are comparable) |
+| Features | `year`, `acres_harvested` (numeric); `state_alpha`, `crop` (categorical) |
+| Split | 80% train (4,572 rows) / 20% test (1,144 rows), `random_state=42`, stratified by crop |
+| Baseline | always predict the training mean: test RMSE 1,205 USD/acre |
+
+The data is collected by `src/fetch_data.py` from the API and saved to `data/crop_revenue.csv`.
+All later steps read only that CSV.
+
+## 2. Pipeline
+
+```
+raw columns
+  -> ColumnTransformer
+       numeric:     SimpleImputer(median)        -> StandardScaler
+       categorical: SimpleImputer(most_frequent) -> OneHotEncoder(handle_unknown="ignore")
+  -> model (Ridge or RandomForestRegressor, chosen by the search)
+```
+
+Everything is inside one `Pipeline`, so in every cross-validation fold the imputers, scaler and
+encoder are fitted on the training part of that fold only (no data leakage).
+
+## 3. Hyperparameter search
+
+`GridSearchCV`, 5-fold `KFold(shuffle=True, random_state=42)`, scoring `neg_root_mean_squared_error`.
+The grid swaps the `model` step:
+
+| Model | Parameters | Combinations |
+|---|---|---|
+| Ridge | `model__alpha` in {0.1, 1, 10} | 3 |
+| RandomForestRegressor | `model__n_estimators` in {100, 300} x `model__min_samples_leaf` in {1, 3} | 4 |
+
+7 combinations x 5 folds = **35 fits**, plus 1 final refit on the whole training set.
+
+Best: RandomForest, `n_estimators=100`, `min_samples_leaf=1`.
+
+## 4. Results
+
+| Metric | Value |
+|---|---|
+| Baseline test RMSE | 1,204.89 |
+| Best cross-validated RMSE | 230.65 |
+| **Test RMSE** (touched once) | **242.09** |
+| Test MAE | 98.77 |
+| Test R-squared | 0.9596 |
+| CV-to-test gap | +11.43 (small, so no sign of overfitting to the validation folds) |
+
+Feature importance: crop 77.0%, year 12.3%, state 7.8%, acres 2.8%.
+
+Extra check (`extras/check_future_years.py`): trained on 2000-2018, tested on 2019-2025:
+RMSE 551 vs baseline 1,474, R-squared 0.857. A random split is optimistic; later years are harder.
+
+Plots and tables are in `reports/` (`metrics.json`, `cv_results.csv`, `figures/`).
+
+## 5. Run it yourself (fresh clone)
+
+```powershell
+git clone https://github.com/zeeshanmursleen0-code/crop-yield-pipeline.git
+cd crop-yield-pipeline
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Get a free key at https://quickstats.nass.usda.gov/api and put it in a file named `.env`
+(never commit this file; `.env.example` shows the format):
+
+```
+NASS_API_KEY=your_key_here
+```
+
+Then:
+
+```powershell
+python src/fetch_data.py        # API -> data/crop_revenue.csv
+python src/explore_data.py      # quick checks and a chart
+python src/train.py             # split, search, test once, save models/crop_revenue_pipeline.joblib
+python src/predict.py           # load the saved pipeline and predict
+python src/recommend.py --state IA
+python src/export_webapp.py     # copy model + reference data into webapp/
+python webapp/api/index.py      # open http://127.0.0.1:5000
+```
+
+The repository already contains the dataset and the trained model, so `predict.py`,
+`recommend.py` and the web app also work without an API key.
+
+## 6. Web app (Vercel)
+
+1. Push the repository to GitHub.
+2. On vercel.com choose **Add New > Project** and import the repository.
+3. Set **Root Directory** to `webapp` and the framework to **Other**.
+4. Deploy. `webapp/vercel.json` routes all requests to `api/index.py`, and `webapp/model/` is bundled.
+
+## 7. Limitations
+
+- Revenue is not profit: costs (seed, fuel, labour, land) are not in the data. Potatoes rank first in many states because they are high-value and also much more expensive to grow.
+- The data is US state-level, not Pakistan.
+- A random split is optimistic for time-ordered data (see the future-years check above); tree models cannot extrapolate beyond the years they saw.
+- Rice has the fewest rows (156), so its predictions are the least reliable.
+- The best Random Forest setting (`min_samples_leaf=1`) sits at the edge of the grid; a wider grid could be tried.
+
+## 8. Project layout
+
+```
+data/        crop_revenue.csv (collected from the API)
+src/         fetch_data, explore_data, train, predict, recommend, export_webapp
+models/      saved Pipeline (joblib)
+reports/     metrics, CV results, figures
+webapp/      Flask app for Vercel (api/index.py, core.py, model/)
+extras/      check_future_years.py
+```
 
 ## 2. The pipeline (one object)
 
