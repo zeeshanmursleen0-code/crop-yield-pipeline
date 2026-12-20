@@ -2,10 +2,10 @@
 predict.py  -  reload the SAVED Pipeline with joblib and predict ONE new row.
 
     python src/predict.py
-    python src/predict.py --country India --crop Rice, paddy --rain 1083 --temp 25.4 --pesticides 45000 --year 2013
+    python src/predict.py --state TX --crop WHEAT --year 2025 --acres 2500000
 
-Notice: I give the raw row (country and crop as text). The saved Pipeline does the
-imputing, scaling and one-hot encoding by itself - I do not repeat any preprocessing here.
+I give the raw row (state and crop as text). The saved Pipeline does the imputing, scaling
+and one-hot encoding by itself - I do not repeat any preprocessing here.
 """
 
 import argparse
@@ -15,35 +15,30 @@ import joblib
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = ROOT / "models" / "crop_yield_pipeline.joblib"
+MODEL_PATH = ROOT / "models" / "crop_revenue_pipeline.joblib"
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Predict the yield of one crop in one country.")
-    parser.add_argument("--country", default="Pakistan")
-    parser.add_argument("--crop", default="Wheat", help='e.g. Wheat, Maize, "Rice, paddy", Potatoes')
-    # default row = a "what-if" year (2014) that is NOT in the training data
-    parser.add_argument("--year", type=int, default=2014)
-    parser.add_argument("--rain", type=float, default=494.0, help="average rainfall, mm per year")
-    parser.add_argument("--temp", type=float, default=25.5, help="average temperature, degrees C")
-    parser.add_argument("--pesticides", type=float, default=3000.0, help="pesticides used, tonnes")
+    parser = argparse.ArgumentParser(description="Predict revenue per acre of one crop in one state.")
+    parser.add_argument("--state", default="IA", help="two-letter state code, e.g. IA")
+    parser.add_argument("--crop", default="CORN", help="CORN, SOYBEANS, WHEAT, OATS, BARLEY, SORGHUM, POTATOES, PEANUTS, RICE")
+    parser.add_argument("--year", type=int, default=2026, help="default 2026 = a year that is NOT in the training data")
+    parser.add_argument("--acres", type=float, default=13000000, help="harvested acres")
     args = parser.parse_args()
 
     pipeline = joblib.load(MODEL_PATH)  # the whole Pipeline: preprocessing + model
 
     new_row = pd.DataFrame([{
-        "Area": args.country,
-        "Item": args.crop,
-        "Year": args.year,
-        "average_rain_fall_mm_per_year": args.rain,
-        "pesticides_tonnes": args.pesticides,
-        "avg_temp": args.temp,
+        "year": args.year,
+        "acres_harvested": args.acres,
+        "state_alpha": args.state.upper(),
+        "crop": args.crop.upper(),
     }])
     print("New row:")
     print(new_row.to_string(index=False))
 
     prediction = pipeline.predict(new_row)[0]
-    print(f"\nPredicted yield: {prediction:,.0f} hg/ha  =  {prediction / 10000:.2f} tonnes/ha")
+    print(f"\nPredicted revenue: ${prediction:,.0f} per acre")
 
 
 if __name__ == "__main__":

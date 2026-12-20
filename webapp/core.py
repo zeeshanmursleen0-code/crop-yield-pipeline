@@ -2,10 +2,8 @@
 core.py  -  recommendation logic shared by the command line (src/recommend.py)
 and the web app (webapp/api/index.py).
 
-Idea: for one country, ask the saved Pipeline "what yield would each crop give?",
-then rank the crops by predicted yield and by estimated revenue per hectare.
-
-    estimated revenue per hectare = predicted yield (tonnes/ha) x assumed price (USD/tonne)
+Idea: for one state, ask the saved Pipeline "what revenue per acre would each crop give?"
+and rank the crops. Only crops grown in that state in recent years are considered.
 """
 
 import json
@@ -15,78 +13,61 @@ import joblib
 import pandas as pd
 
 MODEL_DIR = Path(__file__).resolve().parent / "model"
+MODEL_FILE = "crop_revenue_pipeline.joblib"
 
 _pipeline = None
 _reference = None
 
 
 def load():
-    """load the saved Pipeline and reference data once, then reuse them"""
+    """load the saved Pipeline and the reference data once, then reuse them"""
     global _pipeline, _reference
     if _pipeline is None:
-        _pipeline = joblib.load(MODEL_DIR / "crop_yield_pipeline.joblib")
+        _pipeline = joblib.load(MODEL_DIR / MODEL_FILE)
         with open(MODEL_DIR / "reference.json") as f:
             _reference = json.load(f)
     return _pipeline, _reference
 
 
-def rank_crops(country, rain=None, temp=None, pesticides=None, year=None):
-    """Return a list of crops (best revenue first) for one country.
-    Any value left as None is filled with the country's typical recent value
-    (the average of the last 5 years in the data)."""
+def rank_crops(state, year=None, acres=None):
+    """Return the crops of one state, best predicted revenue per acre first."""
     pipeline, ref = load()
-    info = ref["countries"].get(country)
+    state = str(state).strip().upper()
+    info = ref["states"].get(state)
     if info is None:
-        raise ValueError(f"Unknown country '{country}'. Pick one from the dataset.")
+        raise ValueError(f"Unknown state '{state}'. Use a two-letter code such as IA or TX.")
 
-    rain = info["rain"] if rain is None else rain
-    temp = info["temp"] if temp is None else temp
-    pesticides = info["pesticides"] if pesticides is None else pesticides
-    year = info["year"] if year is None else year
+    last_year = ref["last_year"]
+    year = last_year if year is None else int(year)
+    if not (2000 <= year <= last_year + 5):
+        raise ValueError(f"Year must be between 2000 and {last_year + 5}.")
+    if acres is not None and acres <= 0:
+        raise ValueError("Harvested acres must be positive.")
 
-    if not (0 <= rain <= 5000):
-        raise ValueError("Rainfall must be between 0 and 5000 mm per year.")
-    if not (-10 <= temp <= 45):
-        raise ValueError("Temperature must be between -10 and 45 degrees C.")
-    if pesticides < 0:
-        raise ValueError("Pesticides cannot be negative.")
-
-    # one row per crop; the Pipeline does all the preprocessing itself
+    crops = list(info["crops"])
     rows = pd.DataFrame([
-        {"Area": country, "Item": crop, "Year": year,
-         "average_rain_fall_mm_per_year": rain, "pesticides_tonnes": pesticides, "avg_temp": temp}
-        for crop in info["crops"]
+        {"year": year,
+         "acres_harvested": acres if acres is not None else info["crops"][crop]["typical_acres"],
+         "state_alpha": state,
+         "crop": crop}
+        for crop in crops
     ])
     predicted = pipeline.predict(rows)
 
     results = []
-    for crop, yield_hg_ha in zip(info["crops"], predicted):
-        yield_t_ha = float(yield_hg_ha) / 10000          # 10,000 hg = 1 tonne
-        price = ref["prices_usd_per_tonne"].get(crop)
+    for crop, value, acres_used in zip(crops, predicted, rows["acres_harvested"]):
         results.append({
             "crop": crop,
-            "yield_hg_ha": round(float(yield_hg_ha)),
-            "yield_t_ha": round(yield_t_ha, 2),
-            "price_usd_per_tonne": price,
-            "revenue_usd_per_ha": round(yield_t_ha * price) if price is not None else None,
+            "predicted_revenue_usd_per_acre": round(float(value)),
+            "recent_avg_revenue_usd_per_acre": round(info["crops"][crop]["recent_avg_revenue"]),
+            "acres_used": round(float(acres_used)),
         })
-
-    results.sort(key=lambda r: (r["revenue_usd_per_ha"] is None, -(r["revenue_usd_per_ha"] or 0)))
-    by_yield = sorted(results, key=lambda r: -r["yield_t_ha"])
-    for rank, r in enumerate(by_yield, start=1):
-        r["rank_by_yield"] = rank
+    results.sort(key=lambda r: -r["predicted_revenue_usd_per_acre"])
     for rank, r in enumerate(results, start=1):
-        r["rank_by_revenue"] = rank
+        r["rank"] = rank
     return results
 
 
-def inputs_used(country, rain=None, temp=None, pesticides=None, year=None):
-    """the values that rank_crops will really use (so the page can show them)"""
+def list_states():
     _, ref = load()
-    info = ref["countries"][country]
-    return {
-        "year": info["year"] if year is None else year,
-        "rain": info["rain"] if rain is None else rain,
-        "temp": info["temp"] if temp is None else temp,
-        "pesticides": info["pesticides"] if pesticides is None else pesticides,
-    }
+    return {code: info["name"] for code, info in sorted(ref["states"].items())}

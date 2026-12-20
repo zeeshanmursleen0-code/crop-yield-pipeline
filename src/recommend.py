@@ -1,14 +1,13 @@
 """
-recommend.py  -  which crop should be planted?
+recommend.py  -  which crop should be planted in a US state?
 
-For one country the saved Pipeline predicts the yield of every crop that country grew
-recently. The crops are then ranked by estimated revenue per hectare.
+The saved Pipeline predicts the revenue per acre of every crop grown recently in that state,
+and the crops are ranked from best to worst.
 
-    python src/recommend.py --country Pakistan
-    python src/recommend.py --country India --rain 900 --temp 26
+    python src/recommend.py --state IA
+    python src/recommend.py --state TX --year 2025 --acres 500000
 
-IMPORTANT: the machine-learning part predicts YIELD only. Prices are assumptions
-(data/crop_prices.csv), so the revenue column is an estimate, not a forecast.
+REMEMBER: revenue = yield x price. It is NOT profit (costs such as seed, fuel and labour are not in the data).
 """
 
 import argparse
@@ -21,29 +20,26 @@ import core  # noqa: E402
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Rank crops for a country by predicted yield and revenue.")
-    parser.add_argument("--country", default="Pakistan")
-    parser.add_argument("--year", type=int, default=None)
-    parser.add_argument("--rain", type=float, default=None, help="mm per year (default: recent average)")
-    parser.add_argument("--temp", type=float, default=None, help="degrees C (default: recent average)")
-    parser.add_argument("--pesticides", type=float, default=None, help="tonnes (default: recent average)")
+    parser = argparse.ArgumentParser(description="Rank crops for a US state by predicted revenue per acre.")
+    parser.add_argument("--state", default="IA", help="two-letter state code, e.g. IA, TX, CA")
+    parser.add_argument("--year", type=int, default=None, help="default: the latest year in the data")
+    parser.add_argument("--acres", type=float, default=None, help="harvested acres (default: typical for each crop)")
     args = parser.parse_args()
 
     try:
-        results = core.rank_crops(args.country, args.rain, args.temp, args.pesticides, args.year)
+        results = core.rank_crops(args.state, args.year, args.acres)
     except ValueError as error:
         sys.exit(f"Error: {error}")
 
-    used = core.inputs_used(args.country, args.rain, args.temp, args.pesticides, args.year)
-    print(f"Country: {args.country} | year {used['year']} | rain {used['rain']:.0f} mm | "
-          f"temp {used['temp']:.1f} C | pesticides {used['pesticides']:.0f} t\n")
-    print(f"{'Rank':<5}{'Crop':<24}{'Yield t/ha':>11}{'Price $/t':>11}{'Revenue $/ha':>14}")
+    name = core.list_states()[args.state.upper()]
+    print(f"State: {name}\n")
+    print(f"{'Rank':<6}{'Crop':<12}{'Predicted $/acre':>18}{'Recent average $/acre':>24}")
     for r in results:
-        print(f"{r['rank_by_revenue']:<5}{r['crop']:<24}{r['yield_t_ha']:>11.2f}"
-              f"{r['price_usd_per_tonne']:>11.0f}{r['revenue_usd_per_ha']:>14,}")
+        print(f"{r['rank']:<6}{r['crop']:<12}{r['predicted_revenue_usd_per_acre']:>18,}"
+              f"{r['recent_avg_revenue_usd_per_acre']:>24,}")
     best = results[0]
-    print(f"\nBest estimated revenue: {best['crop']} (about ${best['revenue_usd_per_ha']:,} per hectare).")
-    print("Note: prices are assumed placeholders; only the yield comes from the ML model.")
+    print(f"\nHighest predicted revenue: {best['crop']} (about ${best['predicted_revenue_usd_per_acre']:,} per acre).")
+    print("Note: revenue is not profit - costs are not in the data.")
 
 
 if __name__ == "__main__":
