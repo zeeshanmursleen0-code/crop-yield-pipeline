@@ -239,3 +239,6 @@ which is why `train.py` records the versions in `reports/metrics.json` and pins 
 2. On vercel.com -> *Add New Project* -> import the repo.
 3. Set **Root Directory** to `webapp`, leave the framework as *Other*, and deploy.
 4. Open the `*.vercel.app` link and test a country.
+
+**Live demo:** https://crop-revenue-advisor-delta.vercel.app
+
