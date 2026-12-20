@@ -1,0 +1,53 @@
+{
+  "library_versions": {
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "seed": 42,
+  "test_size": 0.2,
+  "n_folds": 5,
+  "scoring": "neg_root_mean_squared_error",
+  "target": "revenue_usd_per_acre",
+  "rows_raw": 5716,
+  "duplicates_or_missing_removed": 0,
+  "rows_clean": 5716,
+  "n_states": 47,
+  "n_crops": 9,
+  "year_min": 2000,
+  "year_max": 2025,
+  "rows_train": 4572,
+  "rows_test": 1144,
+  "baseline": {
+    "name": "DummyRegressor(mean)",
+    "cv_rmse": 1177.753812660941,
+    "test_rmse": 1204.8918862695316,
+    "test_mae": 690.2341129971734,
+    "test_r2": -0.00011525962252534327
+  },
+  "search": {
+    "n_candidates": 7,
+    "total_fits": 35,
+    "best_params": {
+      "model": "RandomForestRegressor",
+      "model__min_samples_leaf": 1,
+      "model__n_estimators": 100
+    },
+    "best_cv_rmse": 230.65315083951197,
+    "best_train_rmse": 89.73300459327132
+  },
+  "test": {
+    "rmse": 242.08701325451173,
+    "mae": 98.77277661643356,
+    "r2": 0.9596264555181636,
+    "times_touched": 1
+  },
+  "cv_vs_test_rmse_gap": 11.433862414999766,
+  "feature_importance_by_column": {
+    "crop": 0.7704107711594472,
+    "year": 0.12337904962366797,
+    "state_alpha": 0.0780002180846139,
+    "acres_harvested": 0.02820996113227104
+  }
+}

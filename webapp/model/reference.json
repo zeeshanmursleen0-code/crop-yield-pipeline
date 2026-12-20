@@ -1,0 +1,975 @@
+{
+  "last_year": 2025,
+  "states": {
+    "AK": {
+      "name": "ALASKA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 5400.0,
+          "recent_avg_revenue": 264.47
+        }
+      }
+    },
+    "AL": {
+      "name": "ALABAMA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 306000.0,
+          "recent_avg_revenue": 780.13
+        },
+        "PEANUTS": {
+          "typical_acres": 179200.0,
+          "recent_avg_revenue": 795.766
+        },
+        "SOYBEANS": {
+          "typical_acres": 328000.0,
+          "recent_avg_revenue": 494.37999999999994
+        },
+        "WHEAT": {
+          "typical_acres": 99000.0,
+          "recent_avg_revenue": 498.80999999999995
+        }
+      }
+    },
+    "AR": {
+      "name": "ARKANSAS",
+      "crops": {
+        "CORN": {
+          "typical_acres": 725000.0,
+          "recent_avg_revenue": 965.052
+        },
+        "OATS": {
+          "typical_acres": 5666.666666666667,
+          "recent_avg_revenue": 343.09999999999997
+        },
+        "PEANUTS": {
+          "typical_acres": 38400.0,
+          "recent_avg_revenue": 1283.51
+        },
+        "RICE": {
+          "typical_acres": 1272800.0,
+          "recent_avg_revenue": 1035.294
+        },
+        "SOYBEANS": {
+          "typical_acres": 2936000.0,
+          "recent_avg_revenue": 648.88
+        },
+        "WHEAT": {
+          "typical_acres": 123000.0,
+          "recent_avg_revenue": 352.81800000000004
+        }
+      }
+    },
+    "AZ": {
+      "name": "ARIZONA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 13600.0,
+          "recent_avg_revenue": 851.54
+        },
+        "CORN": {
+          "typical_acres": 26600.0,
+          "recent_avg_revenue": 1465.8380000000002
+        },
+        "WHEAT": {
+          "typical_acres": 57400.0,
+          "recent_avg_revenue": 989.158
+        }
+      }
+    },
+    "CA": {
+      "name": "CALIFORNIA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 20200.0,
+          "recent_avg_revenue": 375.908
+        },
+        "CORN": {
+          "typical_acres": 48000.0,
+          "recent_avg_revenue": 1153.7540000000001
+        },
+        "POTATOES": {
+          "typical_acres": 22160.0,
+          "recent_avg_revenue": 11846.1
+        },
+        "RICE": {
+          "typical_acres": 432800.0,
+          "recent_avg_revenue": 2326.48
+        },
+        "WHEAT": {
+          "typical_acres": 108800.0,
+          "recent_avg_revenue": 711.2276
+        }
+      }
+    },
+    "CO": {
+      "name": "COLORADO",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 43800.0,
+          "recent_avg_revenue": 790.634
+        },
+        "CORN": {
+          "typical_acres": 1107000.0,
+          "recent_avg_revenue": 681.598
+        },
+        "POTATOES": {
+          "typical_acres": 53740.0,
+          "recent_avg_revenue": 4537.0199999999995
+        },
+        "SORGHUM": {
+          "typical_acres": 440000.0,
+          "recent_avg_revenue": 157.71168000000003
+        },
+        "WHEAT": {
+          "typical_acres": 1760000.0,
+          "recent_avg_revenue": 214.27200000000002
+        }
+      }
+    },
+    "DE": {
+      "name": "DELAWARE",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 13800.0,
+          "recent_avg_revenue": 352.29
+        },
+        "CORN": {
+          "typical_acres": 165600.0,
+          "recent_avg_revenue": 980.3380000000001
+        },
+        "SOYBEANS": {
+          "typical_acres": 150000.0,
+          "recent_avg_revenue": 560.98
+        },
+        "WHEAT": {
+          "typical_acres": 50200.0,
+          "recent_avg_revenue": 478.62
+        }
+      }
+    },
+    "FL": {
+      "name": "FLORIDA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 57600.0,
+          "recent_avg_revenue": 912.7279999999998
+        },
+        "PEANUTS": {
+          "typical_acres": 156200.0,
+          "recent_avg_revenue": 951.408
+        },
+        "POTATOES": {
+          "typical_acres": 18760.0,
+          "recent_avg_revenue": 5871.9
+        }
+      }
+    },
+    "GA": {
+      "name": "GEORGIA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 412000.0,
+          "recent_avg_revenue": 995.222
+        },
+        "OATS": {
+          "typical_acres": 17750.0,
+          "recent_avg_revenue": 327.8125
+        },
+        "PEANUTS": {
+          "typical_acres": 790600.0,
+          "recent_avg_revenue": 1007.3380000000001
+        },
+        "SOYBEANS": {
+          "typical_acres": 150200.0,
+          "recent_avg_revenue": 563.4
+        },
+        "WHEAT": {
+          "typical_acres": 84000.0,
+          "recent_avg_revenue": 364.83000000000004
+        }
+      }
+    },
+    "IA": {
+      "name": "IOWA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 12590000.0,
+          "recent_avg_revenue": 1053.492
+        },
+        "OATS": {
+          "typical_acres": 62000.0,
+          "recent_avg_revenue": 350.374
+        },
+        "SOYBEANS": {
+          "typical_acres": 9856000.0,
+          "recent_avg_revenue": 729.25
+        }
+      }
+    },
+    "ID": {
+      "name": "IDAHO",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 517000.0,
+          "recent_avg_revenue": 705.706
+        },
+        "CORN": {
+          "typical_acres": 118000.0,
+          "recent_avg_revenue": 1264.202
+        },
+        "OATS": {
+          "typical_acres": 13000.0,
+          "recent_avg_revenue": 292.75
+        },
+        "POTATOES": {
+          "typical_acres": 313500.0,
+          "recent_avg_revenue": 4070.0699999999997
+        },
+        "WHEAT": {
+          "typical_acres": 1105800.0,
+          "recent_avg_revenue": 550.7302
+        }
+      }
+    },
+    "IL": {
+      "name": "ILLINOIS",
+      "crops": {
+        "CORN": {
+          "typical_acres": 10820000.0,
+          "recent_avg_revenue": 1060.484
+        },
+        "OATS": {
+          "typical_acres": 14600.0,
+          "recent_avg_revenue": 412.384
+        },
+        "SOYBEANS": {
+          "typical_acres": 10508000.0,
+          "recent_avg_revenue": 776.2300000000001
+        },
+        "WHEAT": {
+          "typical_acres": 670000.0,
+          "recent_avg_revenue": 527.872
+        }
+      }
+    },
+    "IN": {
+      "name": "INDIANA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 5200000.0,
+          "recent_avg_revenue": 1017.4860000000001
+        },
+        "SOYBEANS": {
+          "typical_acres": 5632000.0,
+          "recent_avg_revenue": 728.97
+        },
+        "WHEAT": {
+          "typical_acres": 265000.0,
+          "recent_avg_revenue": 550.492
+        }
+      }
+    },
+    "KS": {
+      "name": "KANSAS",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 4200.0,
+          "recent_avg_revenue": 246.64000000000001
+        },
+        "CORN": {
+          "typical_acres": 5448000.0,
+          "recent_avg_revenue": 668.854
+        },
+        "OATS": {
+          "typical_acres": 27200.0,
+          "recent_avg_revenue": 209.82199999999997
+        },
+        "SORGHUM": {
+          "typical_acres": 2990000.0,
+          "recent_avg_revenue": 310.3710400000001
+        },
+        "SOYBEANS": {
+          "typical_acres": 4396000.0,
+          "recent_avg_revenue": 411.33000000000004
+        },
+        "WHEAT": {
+          "typical_acres": 6660000.0,
+          "recent_avg_revenue": 278.658
+        }
+      }
+    },
+    "KY": {
+      "name": "KENTUCKY",
+      "crops": {
+        "CORN": {
+          "typical_acres": 1390000.0,
+          "recent_avg_revenue": 925.2700000000001
+        },
+        "SOYBEANS": {
+          "typical_acres": 1882000.0,
+          "recent_avg_revenue": 627.6
+        },
+        "WHEAT": {
+          "typical_acres": 381000.0,
+          "recent_avg_revenue": 533.81
+        }
+      }
+    },
+    "LA": {
+      "name": "LOUISIANA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 582000.0,
+          "recent_avg_revenue": 918.622
+        },
+        "RICE": {
+          "typical_acres": 441600.0,
+          "recent_avg_revenue": 1000.4359999999999
+        },
+        "SOYBEANS": {
+          "typical_acres": 1016000.0,
+          "recent_avg_revenue": 575.34
+        }
+      }
+    },
+    "MD": {
+      "name": "MARYLAND",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 17000.0,
+          "recent_avg_revenue": 364.8
+        },
+        "CORN": {
+          "typical_acres": 401000.0,
+          "recent_avg_revenue": 883.7299999999999
+        },
+        "SOYBEANS": {
+          "typical_acres": 480000.0,
+          "recent_avg_revenue": 556.9599999999999
+        },
+        "WHEAT": {
+          "typical_acres": 173000.0,
+          "recent_avg_revenue": 482.83000000000004
+        }
+      }
+    },
+    "ME": {
+      "name": "MAINE",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 8600.0,
+          "recent_avg_revenue": 390.73999999999995
+        },
+        "OATS": {
+          "typical_acres": 20333.333333333332,
+          "recent_avg_revenue": 361.1333333333334
+        },
+        "POTATOES": {
+          "typical_acres": 52700.0,
+          "recent_avg_revenue": 4650.7
+        }
+      }
+    },
+    "MI": {
+      "name": "MICHIGAN",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 5400.0,
+          "recent_avg_revenue": 234.04000000000002
+        },
+        "CORN": {
+          "typical_acres": 1984000.0,
+          "recent_avg_revenue": 851.4440000000001
+        },
+        "OATS": {
+          "typical_acres": 25000.0,
+          "recent_avg_revenue": 281.912
+        },
+        "POTATOES": {
+          "typical_acres": 48900.0,
+          "recent_avg_revenue": 6070.9
+        },
+        "SOYBEANS": {
+          "typical_acres": 2136000.0,
+          "recent_avg_revenue": 607.3700000000001
+        },
+        "WHEAT": {
+          "typical_acres": 480000.0,
+          "recent_avg_revenue": 522.412
+        }
+      }
+    },
+    "MN": {
+      "name": "MINNESOTA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 37400.0,
+          "recent_avg_revenue": 414.576
+        },
+        "CORN": {
+          "typical_acres": 7926000.0,
+          "recent_avg_revenue": 922.7439999999999
+        },
+        "OATS": {
+          "typical_acres": 121800.0,
+          "recent_avg_revenue": 263.74
+        },
+        "POTATOES": {
+          "typical_acres": 43200.0,
+          "recent_avg_revenue": 5378.1
+        },
+        "SOYBEANS": {
+          "typical_acres": 7328000.0,
+          "recent_avg_revenue": 578.8700000000001
+        },
+        "WHEAT": {
+          "typical_acres": 1182000.0,
+          "recent_avg_revenue": 437.142
+        }
+      }
+    },
+    "MO": {
+      "name": "MISSOURI",
+      "crops": {
+        "CORN": {
+          "typical_acres": 3440000.0,
+          "recent_avg_revenue": 863.366
+        },
+        "OATS": {
+          "typical_acres": 10000.0,
+          "recent_avg_revenue": 280.8
+        },
+        "RICE": {
+          "typical_acres": 193400.0,
+          "recent_avg_revenue": 1099.6789999999999
+        },
+        "SOYBEANS": {
+          "typical_acres": 5724000.0,
+          "recent_avg_revenue": 591.3
+        },
+        "WHEAT": {
+          "typical_acres": 489000.0,
+          "recent_avg_revenue": 453.23999999999995
+        }
+      }
+    },
+    "MS": {
+      "name": "MISSISSIPPI",
+      "crops": {
+        "CORN": {
+          "typical_acres": 674000.0,
+          "recent_avg_revenue": 908.598
+        },
+        "PEANUTS": {
+          "typical_acres": 18400.0,
+          "recent_avg_revenue": 1009.8
+        },
+        "RICE": {
+          "typical_acres": 123000.0,
+          "recent_avg_revenue": 1050.791
+        },
+        "SOYBEANS": {
+          "typical_acres": 2130000.0,
+          "recent_avg_revenue": 664.8399999999999
+        },
+        "WHEAT": {
+          "typical_acres": 64000.0,
+          "recent_avg_revenue": 344.446
+        }
+      }
+    },
+    "MT": {
+      "name": "MONTANA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 768000.0,
+          "recent_avg_revenue": 272.87800000000004
+        },
+        "CORN": {
+          "typical_acres": 70200.0,
+          "recent_avg_revenue": 628.682
+        },
+        "OATS": {
+          "typical_acres": 25750.0,
+          "recent_avg_revenue": 144.2525
+        },
+        "WHEAT": {
+          "typical_acres": 4891000.0,
+          "recent_avg_revenue": 220.09700000000004
+        }
+      }
+    },
+    "NC": {
+      "name": "NORTH CAROLINA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 9400.0,
+          "recent_avg_revenue": 313.36
+        },
+        "CORN": {
+          "typical_acres": 859000.0,
+          "recent_avg_revenue": 764.9460000000001
+        },
+        "OATS": {
+          "typical_acres": 13800.0,
+          "recent_avg_revenue": 294.41
+        },
+        "PEANUTS": {
+          "typical_acres": 124200.0,
+          "recent_avg_revenue": 1128.602
+        },
+        "SOYBEANS": {
+          "typical_acres": 1628000.0,
+          "recent_avg_revenue": 470.87
+        },
+        "WHEAT": {
+          "typical_acres": 344000.0,
+          "recent_avg_revenue": 400.494
+        }
+      }
+    },
+    "ND": {
+      "name": "NORTH DAKOTA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 459000.0,
+          "recent_avg_revenue": 417.872
+        },
+        "CORN": {
+          "typical_acres": 3642000.0,
+          "recent_avg_revenue": 640.028
+        },
+        "OATS": {
+          "typical_acres": 138000.0,
+          "recent_avg_revenue": 285.846
+        },
+        "POTATOES": {
+          "typical_acres": 72920.0,
+          "recent_avg_revenue": 4327.0
+        },
+        "SOYBEANS": {
+          "typical_acres": 6398000.0,
+          "recent_avg_revenue": 384.38599999999997
+        },
+        "WHEAT": {
+          "typical_acres": 6305000.0,
+          "recent_avg_revenue": 336.953
+        }
+      }
+    },
+    "NE": {
+      "name": "NEBRASKA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 9572000.0,
+          "recent_avg_revenue": 948.0620000000001
+        },
+        "OATS": {
+          "typical_acres": 24800.0,
+          "recent_avg_revenue": 243.09
+        },
+        "POTATOES": {
+          "typical_acres": 20300.0,
+          "recent_avg_revenue": 6485.1
+        },
+        "SORGHUM": {
+          "typical_acres": 209000.0,
+          "recent_avg_revenue": 370.11184000000003
+        },
+        "SOYBEANS": {
+          "typical_acres": 5286000.0,
+          "recent_avg_revenue": 669.735
+        },
+        "WHEAT": {
+          "typical_acres": 853000.0,
+          "recent_avg_revenue": 269.81399999999996
+        }
+      }
+    },
+    "NJ": {
+      "name": "NEW JERSEY",
+      "crops": {
+        "CORN": {
+          "typical_acres": 64000.0,
+          "recent_avg_revenue": 813.4
+        },
+        "SOYBEANS": {
+          "typical_acres": 101400.0,
+          "recent_avg_revenue": 469.58000000000004
+        },
+        "WHEAT": {
+          "typical_acres": 23333.333333333332,
+          "recent_avg_revenue": 504.42333333333335
+        }
+      }
+    },
+    "NM": {
+      "name": "NEW MEXICO",
+      "crops": {
+        "CORN": {
+          "typical_acres": 43000.0,
+          "recent_avg_revenue": 964.9
+        },
+        "PEANUTS": {
+          "typical_acres": 8466.666666666666,
+          "recent_avg_revenue": 1044.4866666666667
+        },
+        "WHEAT": {
+          "typical_acres": 112000.0,
+          "recent_avg_revenue": 134.88000000000002
+        }
+      }
+    },
+    "NY": {
+      "name": "NEW YORK",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 4400.0,
+          "recent_avg_revenue": 283.14
+        },
+        "CORN": {
+          "typical_acres": 546000.0,
+          "recent_avg_revenue": 819.4119999999999
+        },
+        "OATS": {
+          "typical_acres": 38400.0,
+          "recent_avg_revenue": 249.16199999999998
+        },
+        "SOYBEANS": {
+          "typical_acres": 329000.0,
+          "recent_avg_revenue": 575.8
+        },
+        "WHEAT": {
+          "typical_acres": 115000.0,
+          "recent_avg_revenue": 517.01
+        }
+      }
+    },
+    "OH": {
+      "name": "OHIO",
+      "crops": {
+        "CORN": {
+          "typical_acres": 3254000.0,
+          "recent_avg_revenue": 950.292
+        },
+        "OATS": {
+          "typical_acres": 20000.0,
+          "recent_avg_revenue": 313.37
+        },
+        "SOYBEANS": {
+          "typical_acres": 4930000.0,
+          "recent_avg_revenue": 679.48
+        },
+        "WHEAT": {
+          "typical_acres": 515000.0,
+          "recent_avg_revenue": 526.788
+        }
+      }
+    },
+    "OK": {
+      "name": "OKLAHOMA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 346000.0,
+          "recent_avg_revenue": 729.412
+        },
+        "OATS": {
+          "typical_acres": 12000.0,
+          "recent_avg_revenue": 170.66666666666666
+        },
+        "PEANUTS": {
+          "typical_acres": 16600.0,
+          "recent_avg_revenue": 1213.352
+        },
+        "SORGHUM": {
+          "typical_acres": 341000.0,
+          "recent_avg_revenue": 209.6416
+        },
+        "SOYBEANS": {
+          "typical_acres": 414000.0,
+          "recent_avg_revenue": 266.44
+        },
+        "WHEAT": {
+          "typical_acres": 2710000.0,
+          "recent_avg_revenue": 218.872
+        }
+      }
+    },
+    "OR": {
+      "name": "OREGON",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 21400.0,
+          "recent_avg_revenue": 192.20999999999998
+        },
+        "CORN": {
+          "typical_acres": 58600.0,
+          "recent_avg_revenue": 1475.95
+        },
+        "POTATOES": {
+          "typical_acres": 43140.0,
+          "recent_avg_revenue": 6430.3
+        },
+        "WHEAT": {
+          "typical_acres": 724000.0,
+          "recent_avg_revenue": 432.85600000000005
+        }
+      }
+    },
+    "PA": {
+      "name": "PENNSYLVANIA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 27600.0,
+          "recent_avg_revenue": 356.79
+        },
+        "CORN": {
+          "typical_acres": 704000.0,
+          "recent_avg_revenue": 838.146
+        },
+        "OATS": {
+          "typical_acres": 48200.0,
+          "recent_avg_revenue": 262.442
+        },
+        "SOYBEANS": {
+          "typical_acres": 587000.0,
+          "recent_avg_revenue": 574.4
+        },
+        "WHEAT": {
+          "typical_acres": 205000.0,
+          "recent_avg_revenue": 488.742
+        }
+      }
+    },
+    "SC": {
+      "name": "SOUTH CAROLINA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 339000.0,
+          "recent_avg_revenue": 742.0559999999999
+        },
+        "PEANUTS": {
+          "typical_acres": 74800.0,
+          "recent_avg_revenue": 989.76
+        },
+        "SOYBEANS": {
+          "typical_acres": 379000.0,
+          "recent_avg_revenue": 465.98
+        },
+        "WHEAT": {
+          "typical_acres": 84000.0,
+          "recent_avg_revenue": 345.85
+        }
+      }
+    },
+    "SD": {
+      "name": "SOUTH DAKOTA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 9200.0,
+          "recent_avg_revenue": 224.08799999999997
+        },
+        "CORN": {
+          "typical_acres": 5570000.0,
+          "recent_avg_revenue": 727.95
+        },
+        "OATS": {
+          "typical_acres": 84600.0,
+          "recent_avg_revenue": 305.296
+        },
+        "SORGHUM": {
+          "typical_acres": 236000.0,
+          "recent_avg_revenue": 359.73952
+        },
+        "SOYBEANS": {
+          "typical_acres": 5194000.0,
+          "recent_avg_revenue": 492.842
+        },
+        "WHEAT": {
+          "typical_acres": 1343000.0,
+          "recent_avg_revenue": 313.015
+        }
+      }
+    },
+    "TN": {
+      "name": "TENNESSEE",
+      "crops": {
+        "CORN": {
+          "typical_acres": 826000.0,
+          "recent_avg_revenue": 813.762
+        },
+        "SOYBEANS": {
+          "typical_acres": 1606000.0,
+          "recent_avg_revenue": 564.5600000000001
+        },
+        "WHEAT": {
+          "typical_acres": 329000.0,
+          "recent_avg_revenue": 489.834
+        }
+      }
+    },
+    "TX": {
+      "name": "TEXAS",
+      "crops": {
+        "CORN": {
+          "typical_acres": 1918000.0,
+          "recent_avg_revenue": 668.952
+        },
+        "OATS": {
+          "typical_acres": 51250.0,
+          "recent_avg_revenue": 281.9275
+        },
+        "PEANUTS": {
+          "typical_acres": 179400.0,
+          "recent_avg_revenue": 1021.234
+        },
+        "POTATOES": {
+          "typical_acres": 14500.0,
+          "recent_avg_revenue": 7352.4
+        },
+        "RICE": {
+          "typical_acres": 158200.0,
+          "recent_avg_revenue": 1152.0539999999999
+        },
+        "SORGHUM": {
+          "typical_acres": 1544000.0,
+          "recent_avg_revenue": 289.76416000000006
+        },
+        "SOYBEANS": {
+          "typical_acres": 86800.0,
+          "recent_avg_revenue": 326.69999999999993
+        },
+        "WHEAT": {
+          "typical_acres": 2060000.0,
+          "recent_avg_revenue": 225.762
+        }
+      }
+    },
+    "UT": {
+      "name": "UTAH",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 12200.0,
+          "recent_avg_revenue": 544.8599999999999
+        },
+        "CORN": {
+          "typical_acres": 23600.0,
+          "recent_avg_revenue": 1058.354
+        },
+        "WHEAT": {
+          "typical_acres": 93800.0,
+          "recent_avg_revenue": 300.43
+        }
+      }
+    },
+    "VA": {
+      "name": "VIRGINIA",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 7000.0,
+          "recent_avg_revenue": 353.82000000000005
+        },
+        "CORN": {
+          "typical_acres": 337000.0,
+          "recent_avg_revenue": 867.18
+        },
+        "PEANUTS": {
+          "typical_acres": 30000.0,
+          "recent_avg_revenue": 1268.83
+        },
+        "SOYBEANS": {
+          "typical_acres": 591000.0,
+          "recent_avg_revenue": 506.75999999999993
+        },
+        "WHEAT": {
+          "typical_acres": 112000.0,
+          "recent_avg_revenue": 448.79800000000006
+        }
+      }
+    },
+    "WA": {
+      "name": "WASHINGTON",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 66600.0,
+          "recent_avg_revenue": 365.06000000000006
+        },
+        "CORN": {
+          "typical_acres": 93600.0,
+          "recent_avg_revenue": 1352.8700000000001
+        },
+        "POTATOES": {
+          "typical_acres": 157500.0,
+          "recent_avg_revenue": 5910.6900000000005
+        },
+        "WHEAT": {
+          "typical_acres": 2247000.0,
+          "recent_avg_revenue": 362.2984
+        }
+      }
+    },
+    "WI": {
+      "name": "WISCONSIN",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 4000.0,
+          "recent_avg_revenue": 306.586
+        },
+        "CORN": {
+          "typical_acres": 3060000.0,
+          "recent_avg_revenue": 882.22
+        },
+        "OATS": {
+          "typical_acres": 66400.0,
+          "recent_avg_revenue": 254.61599999999999
+        },
+        "POTATOES": {
+          "typical_acres": 66500.0,
+          "recent_avg_revenue": 6292.0
+        },
+        "SOYBEANS": {
+          "typical_acres": 2090000.0,
+          "recent_avg_revenue": 622.74
+        },
+        "WHEAT": {
+          "typical_acres": 236000.0,
+          "recent_avg_revenue": 443.63
+        }
+      }
+    },
+    "WV": {
+      "name": "WEST VIRGINIA",
+      "crops": {
+        "CORN": {
+          "typical_acres": 29600.0,
+          "recent_avg_revenue": 794.05
+        }
+      }
+    },
+    "WY": {
+      "name": "WYOMING",
+      "crops": {
+        "BARLEY": {
+          "typical_acres": 57000.0,
+          "recent_avg_revenue": 594.346
+        },
+        "CORN": {
+          "typical_acres": 62200.0,
+          "recent_avg_revenue": 901.55
+        },
+        "WHEAT": {
+          "typical_acres": 92000.0,
+          "recent_avg_revenue": 174.89000000000001
+        }
+      }
+    }
+  },
+  "metrics": {
+    "test_rmse": 242.08701325451173,
+    "test_mae": 98.77277661643356,
+    "test_r2": 0.9596264555181636,
+    "baseline_test_rmse": 1204.8918862695316,
+    "best_model": "RandomForestRegressor"
+  }
+}
