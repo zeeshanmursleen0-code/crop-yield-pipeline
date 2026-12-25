@@ -1,5 +1,16 @@
 # Crop Yield Advisor - scikit-learn ML Pipeline
 
+---
+
+## 👨‍💻 Made by PySquad
+
+- Abdullah Tariq
+- Zeeshan Mursleen
+- Muhammad Dayan
+
+*BS Artificial Intelligence — Group Project 2*
+
+
 **Question:** *Which crop should a farmer plant to get the best yield and the best estimated earning?*
 
 I use 1990-2013 records of crop yields (101 countries, 10 crops) to train a model that predicts the
