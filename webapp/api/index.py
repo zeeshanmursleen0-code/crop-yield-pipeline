@@ -238,7 +238,7 @@ html,body{overflow-x:hidden}
 <div class="sec-title"><i></i>Limits to keep in mind</div>
 <div class="warn"><div><b>Revenue is not profit</b>Seed, fuel and labour costs are not in the data.</div><div><b>US data only</b>State-level records from the USDA, not Pakistan.</div><div><b>Crop dominates</b>The crop explains most of the prediction, so corn leads in most states.</div></div>
 </div>
-<footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div></footer></div>
+<footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div><div class="credit" style="margin-top:10px; font-size:12px; ">Designed &amp; Developed by <strong>PySquad</strong></div><div style="font-size:12px;opacity:0.55;margin-top:5px;">&copy; 2026 PySquad. All rights reserved.</div></footer></div>
 
 <script>
 
