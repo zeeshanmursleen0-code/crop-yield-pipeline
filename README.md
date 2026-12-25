@@ -66,6 +66,7 @@ raw columns
        numeric:     SimpleImputer(median)        -> StandardScaler
        categorical: SimpleImputer(most_frequent) -> OneHotEncoder(handle_unknown="ignore")
   -> model (Ridge or RandomForestRegressor, chosen by the search)
+  
 ```
 
 Everything is inside one `Pipeline`, so in every cross-validation fold the imputers, scaler and
