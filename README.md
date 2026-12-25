@@ -124,7 +124,7 @@ python webapp/api/index.py      # open http://127.0.0.1:5000
 The repository already contains the dataset and the trained model, so `predict.py`,
 `recommend.py` and the web app also work without an API key.
 
-## 6. Web app (Vercel)
+## 6. Web app (Vercel) app
 
 1. Push the repository to GitHub.
 2. On vercel.com choose **Add New > Project** and import the repository.
@@ -174,7 +174,7 @@ are re-fitted on the training folds only. Nothing is learned from the validation
 
 ## 4. Results
 
-Test set = 20% of the rows (5,187), split off first (`random_state=42`, `stratify` = crop) and evaluated **once**.
+Test  set = 20% of the rows (5,187), split off first (`random_state=42`, `stratify` = crop) and evaluated **once**.
 
 | | RMSE (hg/ha) | RMSE (t/ha) | MAE (hg/ha) | R2 |
 |---|---:|---:|---:|---:|
@@ -233,7 +233,7 @@ which is why `train.py` records the versions in `reports/metrics.json` and pins 
 * The dataset has quirks (for example a country's pesticide series that falls in a straight line, and temperature that varies by row within a country-year).
 * The best settings sit at the edge of the grid (most trees, smallest leaf), so a bigger grid might improve the score slightly.
 
-## 8. Deploy the web app on Vercel
+## 8. Deploy the web app on  Vercel
 
 1. Push this repo to GitHub (the model files are about 28 MB each, under GitHub's 100 MB limit).
 2. On vercel.com -> *Add New Project* -> import the repo.
