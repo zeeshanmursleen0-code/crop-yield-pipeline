@@ -11,6 +11,7 @@ any hyperparameter.
     python extras/check_future_years.py
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -33,7 +34,18 @@ pred = pipe.predict(future[cols])
 base = DummyRegressor().fit(past[cols], past[T.TARGET]).predict(future[cols])
 
 rmse = lambda a, b: float(np.sqrt(mean_squared_error(a, b)))
+result = {
+    "train_years": "2000-2018", "test_years": "2019-2025",
+    "rows_train": int(len(past)), "rows_test": int(len(future)),
+    "baseline_rmse": rmse(future[T.TARGET], base),
+    "model_rmse": rmse(future[T.TARGET], pred),
+    "model_mae": float(mean_absolute_error(future[T.TARGET], pred)),
+    "model_r2": float(r2_score(future[T.TARGET], pred)),
+}
 print(f"train years 2000-2018: {len(past)} rows | test years 2019-2025: {len(future)} rows")
 print(f"baseline RMSE: {rmse(future[T.TARGET], base):,.0f} USD/acre")
 print(f"model    RMSE: {rmse(future[T.TARGET], pred):,.0f} USD/acre   "
       f"MAE: {mean_absolute_error(future[T.TARGET], pred):,.0f}   R2: {r2_score(future[T.TARGET], pred):.3f}")
+out = Path(__file__).resolve().parent.parent / "reports" / "future_years.json"
+out.write_text(json.dumps(result, indent=2))
+print(f"saved {out.name} (the dashboard reads it)")

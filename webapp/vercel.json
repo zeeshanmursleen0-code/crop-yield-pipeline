@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/index.py": { "includeFiles": "model/**" }
+    "api/index.py": { "includeFiles": "{model,public}/**" }
   },
   "rewrites": [
     { "source": "/(.*)", "destination": "/api/index" }

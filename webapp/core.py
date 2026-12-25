@@ -17,6 +17,7 @@ MODEL_FILE = "crop_revenue_pipeline.joblib"
 
 _pipeline = None
 _reference = None
+_report = None
 
 
 def load():
@@ -66,6 +67,15 @@ def rank_crops(state, year=None, acres=None):
     for rank, r in enumerate(results, start=1):
         r["rank"] = rank
     return results
+
+
+def report():
+    """the model report (dataset, split, folds, search results, scores) shown on the dashboard"""
+    global _report
+    if _report is None:
+        with open(MODEL_DIR / "report.json") as f:
+            _report = json.load(f)
+    return _report
 
 
 def list_states():

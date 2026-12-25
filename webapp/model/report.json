@@ -1,0 +1,176 @@
+{
+  "dataset": {
+    "source": "USDA NASS Quick Stats API",
+    "rows": 5716,
+    "states": 47,
+    "crops": 9,
+    "year_min": 2000,
+    "year_max": 2025,
+    "target": "revenue_usd_per_acre",
+    "duplicates_or_missing_removed": 0,
+    "rows_train": 4572,
+    "rows_test": 1144,
+    "seed": 42,
+    "test_size": 0.2
+  },
+  "cv": {
+    "n_folds": 5,
+    "fit_rows": 3658,
+    "validate_rows": 914,
+    "best_cv_rmse": 230.65315083951197,
+    "best_train_rmse": 89.73300459327132,
+    "gap": 11.433862414999766
+  },
+  "search": {
+    "n_candidates": 7,
+    "total_fits": 35,
+    "best_params": {
+      "model": "RandomForestRegressor",
+      "model__min_samples_leaf": 1,
+      "model__n_estimators": 100
+    },
+    "scoring": "neg_root_mean_squared_error",
+    "table": [
+      {
+        "rank": 1,
+        "model": "RandomForestRegressor",
+        "params": "n_estimators = 100, min_samples_leaf = 1",
+        "cv_rmse": 230.65315083951197,
+        "cv_std": 31.89307448380968,
+        "train_rmse": 89.73300459327132
+      },
+      {
+        "rank": 2,
+        "model": "RandomForestRegressor",
+        "params": "n_estimators = 300, min_samples_leaf = 1",
+        "cv_rmse": 230.88287660976852,
+        "cv_std": 31.888106957963714,
+        "train_rmse": 87.88615571377483
+      },
+      {
+        "rank": 3,
+        "model": "RandomForestRegressor",
+        "params": "n_estimators = 300, min_samples_leaf = 3",
+        "cv_rmse": 268.2110067932243,
+        "cv_std": 37.17744599404967,
+        "train_rmse": 190.71251761088132
+      },
+      {
+        "rank": 4,
+        "model": "RandomForestRegressor",
+        "params": "n_estimators = 100, min_samples_leaf = 3",
+        "cv_rmse": 269.41271807256396,
+        "cv_std": 37.10852576071454,
+        "train_rmse": 191.4166345170325
+      },
+      {
+        "rank": 5,
+        "model": "Ridge",
+        "params": "alpha = 1",
+        "cv_rmse": 499.37547528763787,
+        "cv_std": 25.624980569690184,
+        "train_rmse": 491.648960535537
+      },
+      {
+        "rank": 6,
+        "model": "Ridge",
+        "params": "alpha = 0.1",
+        "cv_rmse": 499.6642258334139,
+        "cv_std": 24.945648011822186,
+        "train_rmse": 491.57897924302017
+      },
+      {
+        "rank": 7,
+        "model": "Ridge",
+        "params": "alpha = 10",
+        "cv_rmse": 500.3782281976029,
+        "cv_std": 28.115092904879802,
+        "train_rmse": 493.87936355815043
+      }
+    ]
+  },
+  "scores": {
+    "baseline": {
+      "name": "DummyRegressor(mean)",
+      "cv_rmse": 1177.753812660941,
+      "test_rmse": 1204.8918862695316,
+      "test_mae": 690.2341129971734,
+      "test_r2": -0.00011525962252534327
+    },
+    "test": {
+      "rmse": 242.08701325451173,
+      "mae": 98.77277661643356,
+      "r2": 0.9596264555181636,
+      "times_touched": 1
+    }
+  },
+  "importance": {
+    "crop": 0.7704107711594472,
+    "year": 0.12337904962366797,
+    "state_alpha": 0.0780002180846139,
+    "acres_harvested": 0.02820996113227104
+  },
+  "crops": [
+    {
+      "crop": "BARLEY",
+      "avg_revenue": 271,
+      "rows": 625
+    },
+    {
+      "crop": "CORN",
+      "avg_revenue": 641,
+      "rows": 1066
+    },
+    {
+      "crop": "OATS",
+      "avg_revenue": 186,
+      "rows": 719
+    },
+    {
+      "crop": "PEANUTS",
+      "avg_revenue": 848,
+      "rows": 265
+    },
+    {
+      "crop": "POTATOES",
+      "avg_revenue": 3591,
+      "rows": 653
+    },
+    {
+      "crop": "RICE",
+      "avg_revenue": 923,
+      "rows": 156
+    },
+    {
+      "crop": "SORGHUM",
+      "avg_revenue": 229,
+      "rows": 385
+    },
+    {
+      "crop": "SOYBEANS",
+      "avg_revenue": 390,
+      "rows": 792
+    },
+    {
+      "crop": "WHEAT",
+      "avg_revenue": 297,
+      "rows": 1055
+    }
+  ],
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "future_years": {
+    "train_years": "2000-2018",
+    "test_years": "2019-2025",
+    "rows_train": 4414,
+    "rows_test": 1302,
+    "baseline_rmse": 1473.6244532181227,
+    "model_rmse": 551.358342761834,
+    "model_mae": 236.98710045314903,
+    "model_r2": 0.8571453622729378
+  }
+}
