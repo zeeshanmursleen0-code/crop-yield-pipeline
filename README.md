@@ -4,7 +4,7 @@
 
 ## 👨‍💻 Made by PySquad
 
-- Abdullah Tariq
+- Mian Abdullah Tariq
 - Zeeshan Mursleen
 - Muhammad Dayan
 
