@@ -12,7 +12,7 @@ URL = "https://quickstats.nass.usda.gov/api/api_GET/"
 
 
 def get(**filters):
-    params = {"key": key, "format": "JSON", **filters}
+    params = {"key": key, "format": "JSON", **filters}      # Build request parameters
     try:
         r = requests.get(URL, params=params, timeout=60)
     except requests.RequestException as error:
