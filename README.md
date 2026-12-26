@@ -104,6 +104,8 @@ RMSE 551 vs baseline 1,474, R-squared 0.857. A random split is optimistic; later
 
 Plots and tables are in `reports/` (`metrics.json`, `cv_results.csv`, `figures/`).
 
+**What the results mean:** R-squared 0.9596 means the model explains about 96% of the variation in revenue per acre on the test rows. It does not mean 96% of predictions are exactly correct.
+
 ## 5. Run it yourself (fresh clone)
 
 ```powershell
