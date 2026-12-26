@@ -2,7 +2,7 @@
 check_future_years.py  -  OPTIONAL robustness check (not part of the graded pipeline).
 
 Question: my main test set is a RANDOM 20% of rows, so the same state+crop appears in both train
-and test (different years). Is the score still good when the model must predict LATER years?
+and test (different years). Is the score still good when the model must predict LATER years ?
 
 This script trains on 2000-2018 and tests on 2019-2025. It is a separate experiment:
 it does not use the saved model, does not use the main test set and was not used to choose
