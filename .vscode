@@ -1,0 +1,4 @@
+{
+  "python.analysis.extraPaths": ["src", "webapp"],
+  "python.defaultInterpreterPath": ".venv/Scripts/python.exe"
+}

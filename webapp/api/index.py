@@ -309,17 +309,10 @@ tr.b td{background:rgba(74,124,58,.14)}
 <div class="stats"><div><b id="s_rows">5,716</b><span>Records</span></div><div><b id="s_crops">9</b><span>Crops</span></div><div><b id="s_states">47</b><span>States</span></div><div><b id="s_years">2000&ndash;2025</b><span>Years of data</span></div></div>
 <div class="section" style="padding-bottom:10px"><div class="eyebrow">Crops covered</div><h2>Nine crops, one question</h2><p class="lead" style="margin-bottom:16px">Each state is ranked on the crops it actually grows.</p><div class="galc" id="cg1"></div></div>
 <div class="section"><div class="eyebrow">What is inside</div><h2>From a government API to a live crop advisor</h2><p class="lead">The data is collected from the USDA NASS Quick Stats API, cleaned, and used to train one scikit-learn Pipeline. The dashboard shows both the recommendations and the evidence behind them.</p>
-<<<<<<< HEAD
-<div class="feat"><div class="fc"><h3>Real API data</h3><p>Yield, area and price records for nine crops in 47 states, saved to a CSV and checked for gaps and duplicates.</p></div>
-<div class="fc"><h3>Honest evaluation</h3><p>Split first, 5-fold cross-validated search, and a test set touched exactly once. Scores are reported against a baseline.</p></div>
-<div class="fc"><h3>Ranked by revenue</h3><p>Pick a state and see crops ranked by predicted revenue per acre, with the limits of the model stated openly.</p></div></div></div>
-<footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div><div class="credit" style="margin-top:10px; font-size:12px; ">Designed &amp; Developed by <strong>PySquad</strong></div><div style="font-size:12px;opacity:0.55;margin-top:5px;">&copy; 2026 PySquad. All rights reserved.</div></footer></div>
-=======
 <div class="feat"><div class="fc"><div class="med big" data-crop="Corn"></div><h3>Real API data</h3><p>Yield, area and price records for nine crops in 47 states, saved to a CSV and checked for gaps and duplicates.</p></div>
 <div class="fc"><div class="med big" data-crop="Wheat"></div><h3>Honest evaluation</h3><p>Split first, 5-fold cross-validated search, and a test set touched exactly once. Scores are reported against a baseline.</p></div>
 <div class="fc"><div class="med big" data-crop="Potatoes"></div><h3>Ranked by revenue</h3><p>Pick a state and see crops ranked by predicted revenue per acre, with the limits of the model stated openly.</p></div></div></div>
 <footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div></footer></div>
->>>>>>> ab42e68 (Dashboard in neumorphism control-panel layout)
 
 <div id="dash" class="hide">
 <nav class="top solid" style="position:relative"><div class="logo"><span class="mark"><svg width="24" height="24" viewBox="0 0 48 48"><path d="M24 46V14" stroke="#fff" stroke-width="3" fill="none"/><g fill="#fff"><ellipse cx="19" cy="16" rx="3.5" ry="6" transform="rotate(-25 19 16)"/><ellipse cx="29" cy="16" rx="3.5" ry="6" transform="rotate(25 29 16)"/><ellipse cx="19" cy="27" rx="3.5" ry="6" transform="rotate(-25 19 27)"/><ellipse cx="29" cy="27" rx="3.5" ry="6" transform="rotate(25 29 27)"/><ellipse cx="24" cy="8" rx="3.5" ry="6"/></g></svg></span><span class="ttl"><b>Crop Revenue Advisor</b><small>Crop revenue control panel</small></span></div><div class="links"><a class="on" href="#top">Dashboard</a><a href="#sec-rec">Recommender</a><a href="#sec-data">Data &amp; folds</a><a href="#sec-model">Model report</a></div><div style="display:flex;gap:12px;align-items:center"><span class="chipuser"><span class="dot"></span>Signed in &middot; <b id="who"></b></span><a class="btn sm" id="out">Sign out</a></div></nav>
@@ -375,7 +368,7 @@ tr.b td{background:rgba(74,124,58,.14)}
 <div class="sec-title"><i></i>Limits to keep in mind</div>
 <div class="warn"><div><b>Revenue is not profit</b>Seed, fuel and labour costs are not in the data.</div><div><b>US data only</b>State-level records from the USDA, not Pakistan.</div><div><b>Crop dominates</b>The crop explains most of the prediction, so corn leads in most states.</div></div>
 </div>
-<footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div><div class="credit" style="margin-top:10px; font-size:12px; ">Designed &amp; Developed by <strong>PySquad</strong></div><div style="font-size:12px;opacity:0.55;margin-top:5px;">&copy; 2026 PySquad. All rights reserved.</div></footer></div>
+<footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div></footer></div>
 
 <script>
 
