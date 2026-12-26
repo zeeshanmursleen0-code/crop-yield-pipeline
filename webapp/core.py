@@ -34,7 +34,7 @@ def rank_crops(state, year=None, acres=None):
     """Return the crops of one state, best predicted revenue per acre first."""
     pipeline, ref = load()
     state = str(state).strip().upper()
-    info = ref["states"].get(state)
+    info = ref["states"].get(state)               # gives None if the state is not found
     if info is None:
         raise ValueError(f"Unknown state '{state}'. Use a two-letter code such as IA or TX.")
 
@@ -56,7 +56,7 @@ def rank_crops(state, year=None, acres=None):
     predicted = pipeline.predict(rows)
 
     results = []
-    for crop, value, acres_used in zip(crops, predicted, rows["acres_harvested"]):
+    for crop, value, acres_used in zip(crops, predicted, rows["acres_harvested"]):           # pairs each crop with its result and acres
         results.append({
             "crop": crop,
             "predicted_revenue_usd_per_acre": round(float(value)),
