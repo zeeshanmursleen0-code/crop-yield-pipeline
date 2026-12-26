@@ -11,7 +11,7 @@ if not key:
 URL = "https://quickstats.nass.usda.gov/api/api_GET/"
 
 
-def get(**filters):
+def get(**filters):                                         # Accept any number of search filters, such as crop, state and year
     params = {"key": key, "format": "JSON", **filters}      # Build request parameters
     try:
         r = requests.get(URL, params=params, timeout=60)
