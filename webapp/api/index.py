@@ -170,6 +170,130 @@ html,body{overflow-x:hidden}
 .step{min-width:120px}
 @media (max-width:760px){.wrap{padding:0 12px 30px}.kpi b{font-size:22px}.gal{grid-template-columns:repeat(2,1fr)}.flow .arrow{display:none}.dhero .t{padding:26px 16px 0}.dhero h1{font-size:26px}.best{flex-wrap:wrap}.hcard{position:relative;left:auto;top:90px;width:auto;margin:0 14px}.hero{height:720px}.kpis{grid-template-columns:repeat(2,1fr)}.two,.eq,.warn,.feat{grid-template-columns:1fr}.galc{grid-template-columns:repeat(3,1fr)}.links{display:none}}
 
+
+/* ---- Neumorphism, crop theme ---- */
+:root{--base:#e4e9d9;--sh-d:#b7bfa6;--sh-l:#fbfff0;--green:#4a7c3a;--dark:#2f4a28;--ink:#34452f;--muted:#6f7c63;--orange:#d98a1f;--gold:#d9a23a;--line:#d3dac3;--cream:#e4e9d9}
+body{background:var(--base);color:var(--ink)}
+.raise{box-shadow:9px 9px 18px var(--sh-d),-9px -9px 18px var(--sh-l)}
+nav.solid{background:var(--base);border:0;box-shadow:0 8px 16px -8px var(--sh-d)}
+.logo{color:var(--dark)}
+.logo .mark{background:var(--green);box-shadow:4px 4px 8px var(--sh-d),-4px -4px 8px var(--sh-l)}
+.links a.on{color:var(--green)}
+.chipuser{background:var(--base);box-shadow:inset 3px 3px 6px var(--sh-d),inset -3px -3px 6px var(--sh-l);border-radius:20px}
+.btn{background:var(--base);color:var(--dark);border-radius:30px;padding:12px 26px;font-weight:700;box-shadow:6px 6px 12px var(--sh-d),-6px -6px 12px var(--sh-l);transition:box-shadow .15s}
+.btn:hover{color:var(--green)}
+.btn:active{box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l)}
+.btn.sm{padding:8px 18px}
+.hero{height:620px;margin:16px 22px 0;border-radius:36px;box-shadow:10px 10px 22px var(--sh-d),-10px -10px 22px var(--sh-l)}
+.hero::after{border-radius:36px}
+.hcard{background:var(--base);border-radius:30px;box-shadow:12px 12px 26px rgba(40,60,30,.35),-6px -6px 16px rgba(255,255,240,.55);top:120px}
+.hcard h1{color:var(--dark)}
+.hcard p{color:#56654a}
+.hcard input{border:0;border-radius:16px;background:var(--base);box-shadow:inset 5px 5px 10px var(--sh-d),inset -5px -5px 10px var(--sh-l);padding:14px 16px}
+.hcard input:focus{outline:2px solid #4a7c3a55}
+.members{border-top:0;padding-top:6px}
+.members .m{background:var(--base);border:0;border-radius:18px;padding:7px 13px;color:var(--dark);box-shadow:4px 4px 8px var(--sh-d),-4px -4px 8px var(--sh-l)}
+.members .m:active{box-shadow:inset 3px 3px 6px var(--sh-d),inset -3px -3px 6px var(--sh-l)}
+.eyebrow{color:var(--green)}
+.stats{background:none;gap:18px;padding:30px 28px 6px;color:var(--ink);max-width:1176px;margin:0 auto}
+.stats div{max-width:none;border:0;background:var(--base);border-radius:24px;padding:20px 10px;box-shadow:8px 8px 16px var(--sh-d),-8px -8px 16px var(--sh-l)}
+.stats b{color:var(--green)}
+.section h2{color:var(--dark)}
+.lead{color:#5b6a4f}
+.fc{background:var(--base);border:0;border-radius:26px;box-shadow:8px 8px 16px var(--sh-d),-8px -8px 16px var(--sh-l);padding:26px}
+.fc .ico{background:var(--base);box-shadow:inset 3px 3px 6px var(--sh-d),inset -3px -3px 6px var(--sh-l)}
+.fc h3{color:var(--dark)}
+footer{background:none;color:var(--muted);padding:30px 22px 34px}
+.dhero{margin:16px 22px 0;border-radius:34px;box-shadow:10px 10px 22px var(--sh-d),-10px -10px 22px var(--sh-l)}
+.dhero::after{border-radius:34px}
+.wrap{margin-top:26px}
+.card{background:var(--base);border:0;border-radius:28px;padding:24px;box-shadow:9px 9px 18px var(--sh-d),-9px -9px 18px var(--sh-l)}
+.card h3{color:var(--dark)}
+.sec-title{color:var(--dark);margin:34px 0 16px}
+.sec-title i{width:42px;height:42px;border-radius:50%;background:var(--base) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 46V14' stroke='%234a7c3a' stroke-width='3' fill='none'/><g fill='%23d9a23a'><ellipse cx='19' cy='16' rx='3.5' ry='6' transform='rotate(-25 19 16)'/><ellipse cx='29' cy='16' rx='3.5' ry='6' transform='rotate(25 29 16)'/><ellipse cx='19' cy='27' rx='3.5' ry='6' transform='rotate(-25 19 27)'/><ellipse cx='29' cy='27' rx='3.5' ry='6' transform='rotate(25 29 27)'/><ellipse cx='24' cy='9' rx='3.2' ry='6'/></g></svg>") center/26px no-repeat;box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l)}
+.field select,.field input{border:0;border-radius:14px;background:var(--base);box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l);padding:12px 14px;color:var(--ink)}
+.best{background:var(--base);border:0;border-radius:22px;box-shadow:inset 6px 6px 12px var(--sh-d),inset -6px -6px 12px var(--sh-l);padding:16px 18px}
+#bestIcon .ic{background:var(--base);border:0;box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l)}
+#bestThumb{border:0;border-radius:20px;box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l)}
+.best .n{color:var(--dark)}
+th,td{border-bottom:1px solid #cfd7bd}
+tr.b td{background:rgba(74,124,58,.12)}
+tr.b td:first-child{border-radius:12px 0 0 12px}tr.b td:last-child{border-radius:0 12px 12px 0}
+tr.b td .tag{background:var(--green)}
+.kpi{background:var(--base);border:0;border-top:0;border-radius:24px;padding:20px 16px;box-shadow:8px 8px 16px var(--sh-d),-8px -8px 16px var(--sh-l);position:relative}
+.kpi::before{content:"";position:absolute;left:16px;top:0;width:34px;height:5px;border-radius:0 0 6px 6px;background:var(--gold)}
+.kpi b{color:var(--green)}
+.splitbar{height:38px;border-radius:19px;box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l);padding:4px;gap:4px;background:var(--base)}
+.splitbar div{border-radius:15px}
+.fold .bar{border:0;border-radius:11px;background:var(--base);padding:3px;gap:3px;box-shadow:inset 3px 3px 6px var(--sh-d),inset -3px -3px 6px var(--sh-l)}
+.fold .bar div{border-radius:8px}
+.fit{background:#7fae6a}.val{background:var(--gold)}
+.step{background:var(--base);border:0;border-radius:20px;box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);padding:16px}
+.step b{color:var(--dark)}
+.arrow{color:var(--gold)}
+.fi .tr{background:var(--base);height:18px;border-radius:9px;box-shadow:inset 3px 3px 6px var(--sh-d),inset -3px -3px 6px var(--sh-l)}
+.fi .fl{height:12px;margin:3px;border-radius:6px;background:linear-gradient(90deg,var(--green),#9cc27f)}
+.warn div{background:var(--base);border:0;border-radius:20px;box-shadow:inset 5px 5px 10px var(--sh-d),inset -5px -5px 10px var(--sh-l);padding:16px 18px}
+.warn b{color:#8a5a12}
+.gt{border-radius:22px;box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l)}
+.gt.c{border-radius:18px;box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l)}
+.gc{background:linear-gradient(rgba(228,233,217,0),rgba(228,233,217,.96) 40%);color:var(--dark);font-weight:600}
+.th{box-shadow:3px 3px 6px var(--sh-d),-3px -3px 6px var(--sh-l);background-color:#f1ecd6}
+.err,.msg{color:#a8431b}
+
+/* ---- grey base (as in the layout sample) + bigger crop pictures ---- */
+:root{--base:#e0e5ec;--sh-d:#a3b1c6;--sh-l:#ffffff;--ink:#44506a;--dark:#3a4560;--muted:#6b7794;--line:#cdd5e0;--cream:#e0e5ec}
+th,td{border-bottom:1px solid #cdd5e0}
+.lead{color:#5d6985}.hcard p{color:#5d6985}
+.hcard h1,.section h2,.card h3,.fc h3,.step b,.sec-title,.best .n{color:#3a4560}
+.gc{background:linear-gradient(rgba(224,229,236,0),rgba(224,229,236,.97) 42%);color:#3a4560}
+.gt,.gt.c,.th{background-color:#e0e5ec!important}
+.gt{height:150px}.gal .gt{height:150px}
+.galc .gt.c{height:118px}
+.gt.c .gc b{font-size:13px}
+tr.b td{background:rgba(74,124,58,.14)}
+.warn b{color:#8a5a12}
+.med{width:58px;height:58px;border-radius:50%;flex:none;background-color:#e0e5ec!important;box-shadow:5px 5px 10px #a3b1c6,-5px -5px 10px #fff;border:3px solid #e0e5ec}
+.med.big{width:78px;height:78px;margin-bottom:14px}
+.medrow{position:absolute;right:34px;bottom:16px;z-index:3;display:flex;gap:10px}
+.dhero .medrow .med{width:50px;height:50px;border-width:2px}
+.fc{position:relative}
+@media (max-width:900px){.medrow{display:none}}
+
+/* ---- dashboard in the neumorphism sample layout ---- */
+#dash nav.solid{padding:14px 34px;height:auto;background:var(--base);box-shadow:none}
+#dash .logo .mark{width:56px;height:56px;box-shadow:6px 6px 12px var(--sh-d),-6px -6px 12px var(--sh-l)}
+#dash .ttl b{display:block;font-size:22px;letter-spacing:0;color:#3a4560;font-family:system-ui,"Segoe UI",sans-serif}
+#dash .ttl small{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
+#dash .links{gap:14px}
+#dash .links a{padding:11px 24px;border-radius:30px;background:var(--base);box-shadow:6px 6px 12px var(--sh-d),-6px -6px 12px var(--sh-l);font-weight:600;color:#3a4560}
+#dash .links a.on{box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l);color:#3a4560}
+#dash .wrap{margin-top:8px}
+.kpis{grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:26px}
+.kpi.dial{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 14px 20px;border-radius:30px}
+.kpi.dial::before{display:none}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;box-shadow:inset 7px 7px 14px var(--sh-d),inset -7px -7px 14px var(--sh-l)}
+.ring b{font-size:30px;color:#3a4560;font-family:system-ui,"Segoe UI",sans-serif}
+.kpi.dial span{font-size:11px;letter-spacing:.1em}
+.kpi.dial small{margin-top:3px}
+.top2{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;margin-bottom:10px}
+.pnl{margin:0;padding:28px}
+.lbl{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:14px}
+.bestbox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px;padding:20px 22px;border-radius:20px;box-shadow:inset 7px 7px 14px var(--sh-d),inset -7px -7px 14px var(--sh-l)}
+.bestbox .n{font-size:38px;font-weight:700;color:#3a4560;font-family:system-ui,"Segoe UI",sans-serif;line-height:1.1}
+.bestbox .mn{font-size:14px;color:var(--muted);margin-top:4px}
+#bestThumb{width:76px;height:76px;border-radius:50%;background-color:#e0e5ec!important}
+.ru{display:flex;gap:16px;margin-bottom:14px}
+.rub{flex:1;padding:14px 16px;border-radius:18px;font-size:13px;box-shadow:6px 6px 12px var(--sh-d),-6px -6px 12px var(--sh-l)}
+.rub span{display:block;color:var(--muted)}.rub b{display:block;font-size:20px;color:#3a4560;margin-top:2px}
+.yr{display:flex;gap:14px}.yr .field{flex:1}
+.top2 .btn{margin-top:4px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pills span{flex:1;min-width:110px;text-align:center;padding:12px 8px;border-radius:30px;font-size:12px;font-weight:600;color:#3a4560;box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l)}
+.pills span.end{box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);color:var(--green)}
+.eq1{display:grid;grid-template-columns:1fr;gap:20px}
+@media (max-width:900px){.top2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}#dash nav.solid{flex-wrap:wrap;gap:10px;padding:12px 14px}#dash .links{flex-wrap:wrap}}
+.cm{display:flex;gap:12px;flex-wrap:wrap}.cm .med{width:56px;height:56px}
 </style>
 </head>
 <body>
@@ -185,31 +309,44 @@ html,body{overflow-x:hidden}
 <div class="stats"><div><b id="s_rows">5,716</b><span>Records</span></div><div><b id="s_crops">9</b><span>Crops</span></div><div><b id="s_states">47</b><span>States</span></div><div><b id="s_years">2000&ndash;2025</b><span>Years of data</span></div></div>
 <div class="section" style="padding-bottom:10px"><div class="eyebrow">Crops covered</div><h2>Nine crops, one question</h2><p class="lead" style="margin-bottom:16px">Each state is ranked on the crops it actually grows.</p><div class="galc" id="cg1"></div></div>
 <div class="section"><div class="eyebrow">What is inside</div><h2>From a government API to a live crop advisor</h2><p class="lead">The data is collected from the USDA NASS Quick Stats API, cleaned, and used to train one scikit-learn Pipeline. The dashboard shows both the recommendations and the evidence behind them.</p>
+<<<<<<< HEAD
 <div class="feat"><div class="fc"><h3>Real API data</h3><p>Yield, area and price records for nine crops in 47 states, saved to a CSV and checked for gaps and duplicates.</p></div>
 <div class="fc"><h3>Honest evaluation</h3><p>Split first, 5-fold cross-validated search, and a test set touched exactly once. Scores are reported against a baseline.</p></div>
 <div class="fc"><h3>Ranked by revenue</h3><p>Pick a state and see crops ranked by predicted revenue per acre, with the limits of the model stated openly.</p></div></div></div>
 <footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div><div class="credit" style="margin-top:10px; font-size:12px; ">Designed &amp; Developed by <strong>PySquad</strong></div><div style="font-size:12px;opacity:0.55;margin-top:5px;">&copy; 2026 PySquad. All rights reserved.</div></footer></div>
+=======
+<div class="feat"><div class="fc"><div class="med big" data-crop="Corn"></div><h3>Real API data</h3><p>Yield, area and price records for nine crops in 47 states, saved to a CSV and checked for gaps and duplicates.</p></div>
+<div class="fc"><div class="med big" data-crop="Wheat"></div><h3>Honest evaluation</h3><p>Split first, 5-fold cross-validated search, and a test set touched exactly once. Scores are reported against a baseline.</p></div>
+<div class="fc"><div class="med big" data-crop="Potatoes"></div><h3>Ranked by revenue</h3><p>Pick a state and see crops ranked by predicted revenue per acre, with the limits of the model stated openly.</p></div></div></div>
+<footer>Group 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219 &nbsp;|&nbsp; Data: USDA NASS Quick Stats<div class="credit">Crop and farm illustrations drawn for this project.</div></footer></div>
+>>>>>>> ab42e68 (Dashboard in neumorphism control-panel layout)
 
 <div id="dash" class="hide">
-<nav class="top solid" style="position:relative"><div class="logo"><span class="mark"><svg width="24" height="24" viewBox="0 0 48 48"><path d="M24 46V14" stroke="#fff" stroke-width="3" fill="none"/><g fill="#fff"><ellipse cx="19" cy="16" rx="3.5" ry="6" transform="rotate(-25 19 16)"/><ellipse cx="29" cy="16" rx="3.5" ry="6" transform="rotate(25 29 16)"/><ellipse cx="19" cy="27" rx="3.5" ry="6" transform="rotate(-25 19 27)"/><ellipse cx="29" cy="27" rx="3.5" ry="6" transform="rotate(25 29 27)"/><ellipse cx="24" cy="8" rx="3.5" ry="6"/></g></svg></span>CROP REVENUE ADVISOR</div><div class="links"><a class="on" href="#top">Overview</a><a href="#sec-rec">Recommender</a><a href="#sec-data">Data &amp; folds</a><a href="#sec-model">Model report</a></div><div style="display:flex;gap:12px;align-items:center"><span class="chipuser"><span class="dot"></span>Signed in &middot; <b id="who"></b></span><a class="btn sm" id="out">Sign out</a></div></nav>
-<div class="dhero"><div class="t"><h1>Crop Revenue Dashboard</h1><p>Group: 2025-AI-201 &middot; 2025-AI-217 &middot; 2025-AI-219</p></div></div>
+<nav class="top solid" style="position:relative"><div class="logo"><span class="mark"><svg width="24" height="24" viewBox="0 0 48 48"><path d="M24 46V14" stroke="#fff" stroke-width="3" fill="none"/><g fill="#fff"><ellipse cx="19" cy="16" rx="3.5" ry="6" transform="rotate(-25 19 16)"/><ellipse cx="29" cy="16" rx="3.5" ry="6" transform="rotate(25 29 16)"/><ellipse cx="19" cy="27" rx="3.5" ry="6" transform="rotate(-25 19 27)"/><ellipse cx="29" cy="27" rx="3.5" ry="6" transform="rotate(25 29 27)"/><ellipse cx="24" cy="8" rx="3.5" ry="6"/></g></svg></span><span class="ttl"><b>Crop Revenue Advisor</b><small>Crop revenue control panel</small></span></div><div class="links"><a class="on" href="#top">Dashboard</a><a href="#sec-rec">Recommender</a><a href="#sec-data">Data &amp; folds</a><a href="#sec-model">Model report</a></div><div style="display:flex;gap:12px;align-items:center"><span class="chipuser"><span class="dot"></span>Signed in &middot; <b id="who"></b></span><a class="btn sm" id="out">Sign out</a></div></nav>
 <div class="wrap" id="top">
 <div class="kpis" id="kpis"></div>
+
+<div class="top2" id="sec-rec">
+<div class="card pnl"><div class="lbl" id="bestLabel">Best crop</div>
+<div class="field"><label for="state">State</label><select id="state"></select></div>
+<div class="bestbox"><div><div class="n" id="bestName"></div><div class="mn" id="bestMoney"></div></div><div id="bestThumb"></div></div>
+<div class="ru"><div class="rub" id="ru2"></div><div class="rub" id="ru3"></div></div>
+<div class="yr"><div class="field"><label for="year">Year</label><input id="year" type="number" step="1" placeholder="latest"></div><div class="field"><label for="acres">Acres</label><input id="acres" type="number" step="any" placeholder="typical"></div></div>
+<a class="btn" id="rec" style="width:100%;text-align:center">Run recommender</a><div class="msg" id="recmsg"></div></div>
+<div class="card pnl"><div class="lbl">What drives the prediction</div><div id="imp"></div>
+<div class="lbl" style="margin-top:22px">Pipeline</div>
+<div class="pills"><span>Impute</span><span>Scale + encode</span><span>Random forest</span><span class="end">Revenue</span></div>
+<p class="sub" style="margin:16px 0 0">Share of the forest's decisions. Crop explains most of the prediction.</p><div class="lbl" style="margin-top:22px">Crops in the model</div><div class="cm"><div class="med" data-crop="Corn" title="Corn"></div><div class="med" data-crop="Soybeans" title="Soybeans"></div><div class="med" data-crop="Wheat" title="Wheat"></div><div class="med" data-crop="Rice" title="Rice"></div><div class="med" data-crop="Potatoes" title="Potatoes"></div><div class="med" data-crop="Peanuts" title="Peanuts"></div><div class="med" data-crop="Sorghum" title="Sorghum"></div><div class="med" data-crop="Barley" title="Barley"></div><div class="med" data-crop="Oats" title="Oats"></div></div></div>
+</div>
+
+
 
 <div class="sec-title"><i></i>Crops covered</div>
 <div class="card"><h3>Nine crops in the dataset</h3><div class="sub">Average revenue per acre across all states and years</div><div class="gal" id="cg2"></div></div>
 
-<div class="sec-title" id="sec-rec"><i></i>Crop recommender</div>
-<div class="two">
-<div class="card"><h3>Choose a state</h3><div class="sub">Year and acres are optional</div>
-<div class="field"><label for="state">State</label><select id="state"></select>
-<label for="year">Year</label><input id="year" type="number" step="1" placeholder="latest year in data">
-<label for="acres">Harvested acres</label><input id="acres" type="number" step="any" placeholder="typical for each crop"></div>
-<a class="btn" id="rec" style="width:100%;text-align:center">Recommend crops</a><div class="msg" id="recmsg"></div></div>
-<div class="card"><div class="best"><div id="bestThumb"></div><div><div class="l" id="bestLabel"></div><div class="n" id="bestName"></div><div id="bestMoney" style="font-size:13px"></div></div></div>
-<table><thead><tr><th>#</th><th>Crop</th><th class="n">Predicted ($/acre)</th><th class="n">Recent avg ($/acre)</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="sec-title"><i></i>Crops ranked for the chosen state</div>
+<div class="card"><table><thead><tr><th>#</th><th>Crop</th><th class="n">Predicted ($/acre)</th><th class="n">Recent avg ($/acre)</th></tr></thead><tbody id="rows"></tbody></table>
 <p style="font-size:11px;color:var(--muted);margin:10px 0 0">Revenue = yield &times; price. It is not profit: costs are not in the data.</p></div>
-</div>
 
 <div class="sec-title" id="sec-data"><i></i>Dataset, split and cross-validation folds</div>
 <div class="eq">
@@ -228,11 +365,11 @@ html,body{overflow-x:hidden}
 <p class="sub" style="margin:16px 0 6px">Every combination tried (cross-validated RMSE, lower is better)</p>
 <table><thead><tr><th>Rank</th><th>Model</th><th>Settings</th><th class="n">CV RMSE</th><th class="n">&plusmn; across folds</th><th class="n">Train RMSE</th></tr></thead><tbody id="searchrows"></tbody></table></div>
 
-<div class="sec-title"><i></i>Scores and what drives them</div>
-<div class="eq">
+<div class="sec-title"><i></i>Scores</div>
+<div class="eq1">
 <div class="card"><h3>Held-out results</h3><div class="sub">RMSE and MAE in dollars per acre</div>
 <table><thead><tr><th>Run</th><th class="n">RMSE</th><th class="n">MAE</th><th class="n">R&sup2;</th></tr></thead><tbody id="scorerows"></tbody></table><p id="scorenote" style="font-size:11px;color:var(--muted);margin:10px 0 0"></p></div>
-<div class="card"><h3>Feature importance</h3><div class="sub">Share of the forest's decisions</div><div id="imp"></div></div>
+
 </div>
 
 <div class="sec-title"><i></i>Limits to keep in mind</div>
@@ -287,12 +424,12 @@ function buildReport(r) {
   gallery("cg1", true, r); gallery("cg2", false, r);
 
   const kpis = $("kpis"); kpis.replaceChildren();
-  [["Records", fmt(d.rows), d.states + " states \u00b7 " + d.crops + " crops \u00b7 " + d.year_min + "\u2013" + d.year_max],
-   ["Train / Test", fmt(d.rows_train) + " / " + fmt(d.rows_test), Math.round((1 - d.test_size) * 100) + "% / " + Math.round(d.test_size * 100) + "%, random_state=" + d.seed],
-   ["Test R\u00b2", sc.test.r2.toFixed(3), "Baseline is about 0"],
-   ["Test RMSE", money(sc.test.rmse), "Baseline " + money(sc.baseline.test_rmse) + " per acre"],
-   ["Test MAE", money(sc.test.mae), "Typical miss per acre"]].forEach(([a, b, x]) => {
-    const k = el("div", "kpi"); k.append(el("span", "", a), el("b", "", b), el("small", "", x)); kpis.appendChild(k);
+  [[sc.test.r2.toFixed(2), "R\u00b2 score", "Baseline is about 0"],
+   [fmt(sc.test.rmse), "Test RMSE ($/acre)", "Baseline " + money(sc.baseline.test_rmse)],
+   [fmt(c.best_cv_rmse), "CV RMSE", "Training-fold " + fmt(c.best_train_rmse)],
+   [String(c.n_folds), "CV folds", s.n_candidates + " settings tried"]].forEach(([v, a, x]) => {
+    const k = el("div", "kpi dial"); const ring = el("div", "ring"); ring.appendChild(el("b", "", v));
+    k.append(ring, el("span", "", a), el("small", "", x)); kpis.appendChild(k);
   });
 
   const bar = $("splitbar"); bar.replaceChildren();
@@ -354,9 +491,13 @@ async function recommend() {
   if (!res.ok) { $("recmsg").textContent = data.error; return; }
   const top = data.results[0];
   setPhoto($("bestThumb"), top.crop, 80); $("bestThumb").style.backgroundPosition = "center, center";
-  $("bestLabel").textContent = "Best predicted earner in " + data.state_name;
+  $("bestLabel").textContent = "Best crop \u00b7 " + data.state_name;
   $("bestName").textContent = pretty(top.crop);
-  $("bestMoney").textContent = money(top.predicted_revenue_usd_per_acre) + " per acre predicted (recent average " + money(top.recent_avg_revenue_usd_per_acre) + ")";
+  $("bestMoney").textContent = money(top.predicted_revenue_usd_per_acre) + " per acre predicted";
+  [["ru2", 1], ["ru3", 2]].forEach(([id, i]) => {
+    const n = $(id); n.replaceChildren(); const r = data.results[i];
+    if (r) { n.append(el("span", "", pretty(r.crop)), el("b", "", fmt(r.predicted_revenue_usd_per_acre))); } else { n.append(el("span", "", "No other crop"), el("b", "", "\u2013")); }
+  });
   const body = $("rows"); body.replaceChildren();
   data.results.forEach((r, i) => {
     const t = el("tr", i === 0 ? "b" : ""); const cell = el("td"); const w = el("div", "cw"); w.append(thumb(r.crop), document.createTextNode(pretty(r.crop))); cell.appendChild(w);
@@ -393,6 +534,8 @@ async function init() {
 }
 init().catch(e => { $("err").textContent = "Could not load data: " + e; });
 
+
+document.querySelectorAll("[data-crop]").forEach(function(n){setPhoto(n,n.getAttribute("data-crop"),70);});
 </script>
 </body>
 </html>
