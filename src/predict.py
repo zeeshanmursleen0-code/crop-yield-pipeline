@@ -1,11 +1,11 @@
 """
-predict.py  -  reload the SAVED Pipeline with joblib and predict ONE new row.
+predict.py  -   reload the SAVED Pipeline with joblib and predict ONE new row.
 
     python src/predict.py
     python src/predict.py --state TX --crop WHEAT --year 2025 --acres 2500000
 
-I give the raw row (state and crop as text). The saved Pipeline does the imputing, scaling
-and one-hot encoding by itself - I do not repeat any preprocessing here.
+I give the raw row  (state and crop as text). The saved Pipeline does the imputing, scaling
+and one-hot encoding by  itself - I do not repeat any preprocessing here.
 """
 
 import argparse
