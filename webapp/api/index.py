@@ -294,6 +294,27 @@ tr.b td{background:rgba(74,124,58,.14)}
 .eq1{display:grid;grid-template-columns:1fr;gap:20px}
 @media (max-width:900px){.top2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}#dash nav.solid{flex-wrap:wrap;gap:10px;padding:12px 14px}#dash .links{flex-wrap:wrap}}
 .cm{display:flex;gap:12px;flex-wrap:wrap}.cm .med{width:56px;height:56px}
+
+/* ---- liquid glass + neumorphism mix ---- */
+:root{--glassbg:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.26) 48%,rgba(255,255,255,.5));
+--glassfx:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -2px 8px rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.5),9px 9px 20px rgba(163,177,198,.6),-9px -9px 20px rgba(255,255,255,.85)}
+body{background-color:#e0e5ec;background-image:radial-gradient(circle at 8% 6%,rgba(120,175,95,.42),transparent 30%),radial-gradient(circle at 92% 14%,rgba(240,190,90,.42),transparent 28%),radial-gradient(circle at 75% 88%,rgba(110,160,230,.38),transparent 34%),radial-gradient(circle at 12% 78%,rgba(150,205,140,.34),transparent 30%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;background:url('/art/wheat.svg') 4% 30%/250px no-repeat,url('/art/corn.svg') 96% 58%/300px no-repeat,url('/art/potatoes.svg') 10% 94%/210px no-repeat,url('/art/soybeans.svg') 90% 6%/230px no-repeat}
+.card,.kpi,.fc,.hcard,.stats div,.step,.rub{background:var(--glassbg)!important;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:var(--glassfx)!important}
+.hcard{background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.55))!important}
+.gt,.gt.c{background-color:rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:var(--glassfx)!important}
+.gc{background:linear-gradient(rgba(255,255,255,0),rgba(236,240,246,.82) 45%)}
+.th,.med,#bestThumb{background-color:rgba(255,255,255,.55)!important}
+.med,#bestThumb{box-shadow:inset 0 1.5px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.6),5px 5px 10px rgba(163,177,198,.6),-5px -5px 10px rgba(255,255,255,.85)}
+.btn,#dash .links a,.members .m,.chipuser,.pills span.end{background:var(--glassbg)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5),5px 5px 11px rgba(163,177,198,.6),-5px -5px 11px rgba(255,255,255,.85)!important}
+.btn:active,#dash .links a.on{box-shadow:inset 4px 4px 9px rgba(163,177,198,.8),inset -4px -4px 9px #fff!important;background:#e0e5ec!important}
+.chipuser{box-shadow:inset 3px 3px 6px rgba(163,177,198,.7),inset -3px -3px 6px #fff!important;background:#e0e5ec!important}
+#dash nav.solid{position:sticky!important;top:0;z-index:20;background:rgba(224,229,236,.62);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 -1px 0 rgba(255,255,255,.8),0 8px 22px -10px rgba(163,177,198,.9)}
+.hero{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),10px 10px 22px rgba(163,177,198,.7),-10px -10px 22px #fff}
+.sec-title i{background-color:rgba(255,255,255,.6);box-shadow:inset 0 1.5px 1px #fff,5px 5px 10px rgba(163,177,198,.6),-5px -5px 10px rgba(255,255,255,.85)}
+.logo .mark{box-shadow:inset 0 2px 2px rgba(255,255,255,.55),5px 5px 11px rgba(163,177,198,.7),-5px -5px 11px #fff}
+.ring{background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,255,255,.05))}
+tr.b td{background:rgba(74,124,58,.16)}
 </style>
 </head>
 <body>
