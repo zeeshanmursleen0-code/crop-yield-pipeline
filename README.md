@@ -122,6 +122,7 @@ Get a free key at https://quickstats.nass.usda.gov/api and put it in a file name
 ```
 NASS_API_KEY=your_key_here
 ```
+Use incognito mode or vpn if this link  https://quickstats.nass.usda.gov/api says: forbiden 403
 
 Then:
 
